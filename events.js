@@ -8,7 +8,7 @@
   games:     label + accent color (CI v3.0 game accents).
 */
 window.ANUBIS = {
-  updated: "2026-11-23",
+  updated: "2026-12-04",
   source: "https://www.facebook.com/AnubisCardsandCraft",
 
   games: {
@@ -22,12 +22,12 @@ window.ANUBIS = {
 
   recurring: [
     { dow: 1, game: "pokemon",   title: "Gym Battle",               time: "19:00" },
-    { dow: 2, game: "lorcana",   title: "Casual On-Demand",         time: "19:30", note: "Learn to Play at 19:00" },
-    { dow: 3, game: "mtg",       title: "Casual Commander",         time: "19:00" },
+    { dow: 2, game: "lorcana",   title: "Casual Lorcana Night",     time: "19:30", note: "Learn to Play at 19:00" },
+    { dow: 3, game: "mtg",       title: "Commander Night",          time: "19:00" },
     { dow: 3, game: "riftbound", title: "Nexus Night 1v1 (Bo1)",    time: "20:00", note: "Register ahead on Playriftbound with your Riot ID" },
-    { dow: 4, game: "lorcana",   title: "Casual Core Constructed",  time: "19:30", note: "Learn to Play at 19:00" },
-    { dow: 5, game: "mtg",       title: "Friday Night Modern",      time: "19:00" },
-    { dow: 5, game: "riftbound", title: "Nexus Night 1v1 (Bo1)",    time: "20:00", note: "Register ahead on Playriftbound with your Riot ID" },
+    { dow: 4, game: "lorcana",   title: "Casual Lorcana Night",     time: "19:30", note: "Learn to Play at 19:00" },
+    { dow: 5, game: "mtg",       title: "Casual Commander",         time: "19:00" },
+    { dow: 5, game: "riftbound", title: "Nexus Night 1v1 (Bo3)",    time: "19:30", note: "Register ahead on Playriftbound with your Riot ID" },
     { dow: 0, game: "riftbound", title: "Nexus Night 1v1 (Bo3)",    time: "14:00", note: "Register ahead on Playriftbound with your Riot ID" }
   ],
 
@@ -35,7 +35,11 @@ window.ANUBIS = {
   closed: [
     { date: "2026-10-25", en: "Siam@Siam Design Hotel for the Lorcana Prerelease", th: "งาน Lorcana Prerelease ที่ Siam@Siam Design Hotel", ja: "Siam@Siam Design Hotel(ロルカナのプレリリース)" },
     { date: "2026-10-31", en: "Radiance Rift Rumble at Samyan Mitrtown, Lorcana Challenge Bangkok at The Mall Bangkae", th: "ไปงาน Radiance Rift Rumble ที่สามย่านมิตรทาวน์ และ Lorcana Challenge Bangkok ที่เดอะมอลล์บางแค", ja: "サムヤーン・ミットタウンのRadiance Rift Rumbleと、ザ・モール・バンケーのLorcana Challenge Bangkokに出展" },
-    { date: "2026-11-01", en: "Card and Collectibles Carnival at Samyan Mitrtown, Lorcana Challenge Bangkok at The Mall Bangkae", th: "ไปงาน Card and Collectibles Carnival ที่สามย่านมิตรทาวน์ และ Lorcana Challenge Bangkok ที่เดอะมอลล์บางแค", ja: "サムヤーン・ミットタウンのCard and Collectibles Carnivalと、ザ・モール・バンケーのLorcana Challenge Bangkokに出展" }
+    { date: "2026-11-01", en: "Card and Collectibles Carnival at Samyan Mitrtown, Lorcana Challenge Bangkok at The Mall Bangkae", th: "ไปงาน Card and Collectibles Carnival ที่สามย่านมิตรทาวน์ และ Lorcana Challenge Bangkok ที่เดอะมอลล์บางแค", ja: "サムヤーン・ミットタウンのCard and Collectibles Carnivalと、ザ・モール・バンケーのLorcana Challenge Bangkokに出展" },
+    { date: "2026-12-13", en: "Card Hop Bangkok at Platinum Pop (Disney Lorcana Main Event)", th: "ไปออกบูธงาน Card Hop Bangkok ที่ Platinum Pop (Disney Lorcana Main Event)", ja: "Card Hop Bangkok(Platinum Pop)に出展中(ディズニー・ロルカナ メインイベント)" },
+    { date: "2026-12-30", en: "New Year holiday, back on Sat 2 Jan", th: "หยุดช่วงปีใหม่ กลับมาเปิดเสาร์ที่ 2 ม.ค.", ja: "年末年始休業、1月2日(土)から通常営業" },
+    { date: "2026-12-31", en: "New Year holiday, back on Sat 2 Jan", th: "หยุดช่วงปีใหม่ กลับมาเปิดเสาร์ที่ 2 ม.ค.", ja: "年末年始休業、1月2日(土)から通常営業" },
+    { date: "2027-01-01", en: "New Year holiday, back on Sat 2 Jan", th: "หยุดช่วงปีใหม่ กลับมาเปิดเสาร์ที่ 2 ม.ค.", ja: "年末年始休業、1月2日(土)から通常営業" }
   ],
 
   // short: optional one-line summary for the Big nights cards (the full detail shows in the pop-up).
@@ -175,6 +179,54 @@ window.ANUBIS = {
       link: "https://line.me/ti/g2/0ZzAtnVpBzwzbNoA7lRW3YPKL8xV7fzdire42g", img: "img/events/lorcana-infinity-constructed-28-nov.jpg" },
     { date: "2026-11-29", game: "riftbound", title: "Nexus Night 1v1 (Bo3)", time: "14:00", fee: "300 THB", tag: "competitive",
       detail: "Standard Constructed, Best of 3. Door gift: 1 booster pack. Prizes: 2 boosters for 1st and 2nd, 1 booster for 3rd and 4th, based on 24 or more players. Radiance Nexus Night promo pack for everyone. Sign up on Playriftbound with your Riot ID.",
-      link: "https://playriftbound.com/events/117556870249380428" }
+      link: "https://playriftbound.com/events/117556870249380428" },
+
+    // Week of Nov 30 to Dec 6 (Canva "WEEK DEC" M2 pages, read 2026-12-04)
+    { date: "2026-11-30", game: "pokemon", title: "Gym Battle", time: "19:00", fee: "150 THB", tag: "competitive",
+      detail: "Standard, 60-card deck, Swiss 3 rounds of 25 minutes. Door gift: 1 pack of 30th Celebration. Prizes: 1st 2 packs, 2nd and 3rd 1 pack each (30th Celebration). Promo: 1 to 3 promo packs by wins plus a Pikachu Game On card. Prizes are based on 8 players. Walk in." },
+    { date: "2026-12-01", game: "lorcana", title: "Casual Lorcana Night", time: "19:30", fee: "250 THB", tag: "casual",
+      detail: "Core Constructed (Set 9 to 14) or Coconut, or Pack Rush with packs from Set 3 to 8 for 450 THB. New players at 19:00 for Learn to Play. Walk in, no sign-up needed." },
+    { date: "2026-12-02", game: "mtg", title: "Star Trek Draft", time: "19:00", fee: "840 THB", tag: "competitive",
+      detail: "Draft: open 3 Star Trek Play Boosters and build at the table. Prizes: 1st 3 Play Boosters and a foil promo pack, 2nd 2 Play Boosters and a promo pack, 3rd 1 Play Booster and a promo pack, 4th a promo pack. Minimum 8 players. Sign up in the Anubis MTG LINE group (opened Mon 30 Nov, 13:00).",
+      link: "https://line.me/ti/g/tN7vFE79g3" },
+    { date: "2026-12-02", game: "mtg", title: "Commander Night", time: "19:00", fee: "Open 1 pack", tag: "casual",
+      detail: "Commander, Bracket 3. Door gift: 1 booster pack, so everyone takes home a pack. Everyone gets one random promo card. Walk in." },
+    { date: "2026-12-02", game: "riftbound", title: "Nexus Night 1v1 (Bo1)", time: "20:00", fee: "300 THB", tag: "casual",
+      detail: "Standard Constructed, Best of 1. Door gift: 1 booster pack. Prizes: 2 boosters for 1st and 2nd, 1 booster for 3rd and 4th, based on 24 or more players. Radiance Nexus Night promo pack for everyone, plus extra promo packs for 1st to 8th depending on turnout. Sign up on Playriftbound with your Riot ID." },
+    { date: "2026-12-03", game: "lorcana", title: "Casual Lorcana Night", time: "19:30", fee: "250 THB", tag: "casual",
+      detail: "Core Constructed (Set 9 to 14) or Coconut, or Pack Rush with packs from Set 3 to 8 for 450 THB. New players at 19:00 for Learn to Play. Walk in, no sign-up needed." },
+    { date: "2026-12-04", game: "mtg", title: "Casual Commander", time: "19:00", fee: "Open 1 pack", tag: "casual",
+      detail: "Commander, Bracket 3. Door gift: 1 booster pack, so everyone takes home a pack. Everyone gets one random promo card. Walk in." },
+    { date: "2026-12-04", game: "riftbound", title: "Nexus Night 1v1 (Bo3)", time: "19:30", fee: "300 THB", tag: "competitive",
+      detail: "Standard Constructed, Best of 3, played in 3 pods of 8 (24 players max). Door gift: 1 booster pack. The winner of each pod gets 1 booster pack and 1 more Radiance Nexus Night promo pack. Radiance Nexus Night promo pack for everyone. Sign up on Playriftbound with your Riot ID." },
+    { date: "2026-12-05", game: "lorcana", title: "Pack Rush", time: "14:00", fee: "450 THB", tag: "competitive", major: true,
+      short: "No deck? No problem. Open 2 packs and start playing right away.",
+      detail: "Pack Rush: open 2 booster packs (Set 3 to 14, they are your door gift) and start playing right away. Prize: 1 booster pack for each of the Top 8. 32 seats, first come, first served. Sign up in the Lorcana OpenChat (opened Wed 2 Dec, 13:00).",
+      link: "https://line.me/ti/g2/0ZzAtnVpBzwzbNoA7lRW3YPKL8xV7fzdire42g" },
+    { date: "2026-12-06", game: "riftbound", title: "Nexus Night 1v1 (Bo3)", time: "14:00", fee: "300 THB", tag: "competitive",
+      detail: "Standard Constructed, Best of 3. Door gift: 1 booster pack. Prizes: 2 boosters for 1st and 2nd, 1 booster for 3rd and 4th, based on 24 or more players. Radiance Nexus Night promo pack for everyone, plus extra promo packs for 1st to 8th depending on turnout. Sign up on Playriftbound with your Riot ID." },
+
+    // December highlights (FB post "ANUBIS December 2026 · EVENTS CALENDAR & UPDATES"). Fees and sign-up details go in when the event posts are out.
+    { date: "2026-12-08", game: "lorcana", title: "Infinity World Celebration", time: "19:30", major: true,
+      short: "Infinity Constructed night. Everyone who plays takes home a Minnie Mouse promo.",
+      detail: "Infinity Constructed. Everyone who takes part gets a Minnie Mouse promo. Runs twice: Tue 8 and Thu 10 Dec. Ask or sign up in the Lorcana OpenChat.",
+      link: "https://line.me/ti/g2/0ZzAtnVpBzwzbNoA7lRW3YPKL8xV7fzdire42g" },
+    { date: "2026-12-10", game: "lorcana", title: "Infinity World Celebration", time: "19:30", major: true,
+      short: "Infinity Constructed night. Everyone who plays takes home a Minnie Mouse promo.",
+      detail: "Infinity Constructed. Everyone who takes part gets a Minnie Mouse promo. Runs twice: Tue 8 and Thu 10 Dec. Ask or sign up in the Lorcana OpenChat.",
+      link: "https://line.me/ti/g2/0ZzAtnVpBzwzbNoA7lRW3YPKL8xV7fzdire42g" },
+    { date: "2026-12-12", game: "lorcana", title: "Collection Quest + My Table Side Story", time: "14:00", major: true,
+      short: "Open packs, trade with other Illumineers, get a Nick Wilde promo, then prep with My Table Side.",
+      detail: "Open packs and trade cards with other players to complete your quest, and get a Nick Wilde promo. The My Table Side team joins for a talk and prep before the next tournament. Ask or sign up in the Lorcana OpenChat.",
+      link: "https://line.me/ti/g2/0ZzAtnVpBzwzbNoA7lRW3YPKL8xV7fzdire42g" },
+    { date: "2026-12-13", game: "lorcana", title: "Card Hop Bangkok: Disney Lorcana Main Event", time: "10:00", major: true,
+      short: "We are at Card Hop Bangkok, Platinum Pop. Visit our booth and play the Lorcana Main Event.",
+      detail: "Not at the shop (the shop is closed that day): Card Hop Bangkok at Platinum Pop. Come say hi at the Anubis booth and join the Disney Lorcana Main Event." },
+    { date: "2026-12-20", game: "riftbound", title: "Radiance Summoner Skirmish II", time: "14:00", major: true,
+      short: "The big Radiance showdown, with exclusive promo cards to win.",
+      detail: "The big Radiance showdown at Anubis: a Riftbound tournament with exclusive promo cards to win. Sign-up details come with the event post." },
+    { date: "2026-12-26", game: "lorcana", title: "X'mas Lorcana Gift Exchange", time: "14:00", major: true,
+      short: "A cozy Christmas party for the Lorcana community.",
+      detail: "Christmas with the Lorcana community: a cozy holiday party, fun activities and a year-end get-together. Details come with the event post." }
   ]
 };
