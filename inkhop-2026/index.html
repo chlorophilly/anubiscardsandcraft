@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th" data-lang="both">
+<html lang="th" data-lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,28 +36,18 @@ html[data-lang="en"] .l-en{display:inline}
 html[data-lang="en"] .l-th{display:none}
 html[data-lang="en"] div.l-en,html[data-lang="en"] p.l-en,html[data-lang="en"] li.l-en{display:block}
 /* both languages: Thai first, English as a smaller second line */
-html[data-lang="both"] .l-en{display:block;font-size:.74em;font-weight:500;line-height:1.3;opacity:.82;margin-top:2px;letter-spacing:0}
-html[data-lang="both"] .l-th + .l-en{margin-top:3px}
-html[data-lang="both"] h1 .l-en,html[data-lang="both"] .br .l-en{font-family:var(--body)}
-html[data-lang="both"] .btn{flex-direction:column;gap:0;line-height:1.15}
-html[data-lang="both"] .btn .l-en{font-size:.72em;opacity:.85}
-html[data-lang="both"] .snav a .l-en,html[data-lang="both"] .regbar .l-en,html[data-lang="both"] .rank .l-en,html[data-lang="both"] .kicker .l-en{display:inline;font-size:inherit;opacity:.75;margin:0}
-html[data-lang="both"] .snav a .l-en::before,html[data-lang="both"] .rank .l-en::before{content:" / "}
-html[data-lang="both"] .regbar .t > .l-en,html[data-lang="both"] .regbar .btn .l-en{display:none}
-html[data-lang="both"] .when b .l-en{display:inline;font-size:.6em;opacity:.8}
-html[data-lang="both"] .when b .l-en::before{content:" · "}
 .g{color:var(--gold)}
 .br{font-family:var(--display);font-weight:800}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--ink) url(img/night_wide.webp) center 38%/cover no-repeat;border-bottom:6px solid var(--gold)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,51,.88) 0%,rgba(7,13,51,.72) 45%,rgba(7,13,51,.2) 75%,rgba(7,13,51,0) 100%),linear-gradient(180deg,rgba(11,22,64,0) 45%,rgba(11,22,64,.9) 100%);pointer-events:none}
-.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px 0}
+.hero .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px 0}
 .logos{display:flex;align-items:center;gap:14px;min-width:0}
 .logos img{height:clamp(38px,7vw,58px);width:auto}
 .logos .ch{height:clamp(46px,8vw,66px);border-radius:12px;border:2px solid var(--gold)}
-.lang{display:flex;border:2px solid var(--gold);border-radius:999px;overflow:hidden;flex:none}
-.lang button{border:0;background:transparent;color:var(--paper);font:700 14px var(--body);letter-spacing:.08em;padding:7px 13px;cursor:pointer}
+.lang{display:flex;border:2px solid var(--gold);border-radius:999px;overflow:hidden;flex:none;background:rgba(7,13,51,.85)}
+.lang button{border:0;background:transparent;color:var(--paper);font:700 15px var(--body);padding:10px 16px;min-height:44px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
 .hgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:10px;padding-block:20px 34px}
 .pill{display:inline-block;background:var(--pink);color:var(--ink);font-weight:800;font-size:14px;letter-spacing:.14em;padding:6px 14px;border-radius:999px}
@@ -157,6 +147,7 @@ h2{font-family:var(--body);font-weight:800;font-size:clamp(30px,5.4vw,46px);line
 .steps .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--ink);font-family:var(--display);font-size:22px;display:flex;align-items:center;justify-content:center}
 .steps b{display:block;font-size:19px;line-height:1.25}
 .steps span{color:#E6DCCB}
+.steps b span{color:inherit}
 
 /* checklist */
 .check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -164,6 +155,7 @@ h2{font-family:var(--body);font-weight:800;font-size:clamp(30px,5.4vw,46px);line
 .check .tick{flex:none;width:30px;height:30px;border-radius:9px;background:var(--gold);color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center}
 .check b{display:block;line-height:1.25}
 .check span{color:#E6DCCB;font-size:15px}
+.check b span{color:inherit;font-size:inherit}
 
 /* live */
 .live{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
@@ -207,13 +199,11 @@ a.store{color:var(--gold);font-weight:700;text-decoration:underline;text-underli
 .ticks span{position:absolute;transform:translateX(-50%);font-family:var(--display);font-size:13px;color:#E6DCCB}
 .ticks span:first-child{transform:none}
 .ticks span:last-child{transform:translateX(-100%)}
-html[data-lang="both"] .seg .l-en,html[data-lang="both"] .ln .l-en{display:none}
-html[data-lang="both"] .legend .l-en{display:none}
 /* section nav */
 .snav{position:sticky;top:0;z-index:50;background:rgba(11,22,64,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
 .snav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px;scroll-snap-type:x proximity}
 .snav .wrap::-webkit-scrollbar{display:none}
-.snav a{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--paper);font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px;border:2px solid var(--line);white-space:nowrap}
+.snav a{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--paper);font-weight:700;font-size:15px;padding:9px 14px;border-radius:999px;border:2px solid var(--line);white-space:nowrap}
 .snav a[aria-current="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 section{scroll-margin-top:64px}
 /* sticky register bar (phones) */
@@ -222,6 +212,12 @@ section{scroll-margin-top:64px}
 .regbar .t{font-weight:700;font-size:15px;line-height:1.2}
 .regbar .t b{color:var(--gold);font-family:var(--display);font-size:20px}
 .regbar .btn{min-height:44px;padding:8px 16px;font-size:16px;width:auto}
+@media (min-width:721px){.snav .wrap{flex-wrap:wrap;justify-content:center}}
+section.alt .kicker{color:#FF85AE}
+.regbar{visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+.regbar.show{visibility:visible;transition:transform .25s ease}
+.soon{flex-direction:column;line-height:1.25}
+.save{display:inline-block;align-self:flex-start;background:var(--pink);color:var(--ink);font-weight:800;font-size:15px;border-radius:999px;padding:3px 12px}
 .totop{display:inline-block;margin-top:14px;color:#E6DCCB}
 @media (max-width:860px){
   .hgrid{grid-template-columns:1fr}
@@ -236,11 +232,14 @@ section{scroll-margin-top:64px}
   .cast{display:none}
 }
 @media (max-width:720px){
-  .tl-scroll{overflow-x:auto;margin:0 -16px;padding:0 16px 6px;scrollbar-width:thin}
-  .tl-body{min-width:640px;padding-left:96px}
-  .tl-grid{left:96px}
-  .ln{left:-96px;width:90px;font-size:13px}
-  .tl-hint{display:block}
+  .tl-body{min-width:0;padding-left:0}
+  .tl-grid{display:none}
+  .lane{flex-direction:column;align-items:stretch;height:auto;margin-bottom:10px}
+  .ln{position:static;width:auto;margin-bottom:4px;font-size:14px}
+  .lane .track{flex:none;height:34px}
+  .seg{font-size:11px;padding:0 2px}
+  .seg.b span{display:none}
+  .tl-hint{display:none}
 
   .regbar{display:flex}
   body{padding-bottom:76px}
@@ -284,14 +283,15 @@ section{scroll-margin-top:64px}
   .check{grid-template-columns:1fr 1fr !important;gap:8px}
   .check li{flex-direction:column;gap:6px;padding:10px 12px}
   .check b{font-size:15px}
-  .check span{font-size:13px}
+  .check li > div > span{font-size:14px}
+  .check b span{font-size:inherit}
   .steps b{font-size:17px}
   .runs{grid-template-columns:1fr 1fr !important}
   .run .t{font-size:18px}
 }
 @media (max-width:520px){
   body{font-size:16px}
-  .lang button{font-size:12px;padding:6px 8px;letter-spacing:0}
+  .lang button{font-size:14px;padding:8px 12px}
   .logos{gap:8px}
   .logos img{height:34px}
   .logos .ch{height:42px}
@@ -315,12 +315,16 @@ section{scroll-margin-top:64px}
         <img src="img/hyperia.webp" alt="Hyperia City" width="360" height="234">
         <a href="https://www.facebook.com/profile.php?id=61594163247872" target="_blank" rel="noopener" aria-label="Card Hop Bangkok on Facebook"><img class="ch" src="img/cardhop.webp" alt="Card Hop Bangkok" width="300" height="300"></a>
       </div>
+      <div class="lang" role="group" aria-label="Language / ภาษา">
+        <button type="button" data-lang="th" aria-pressed="true">ไทย</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
     </div>
     <div class="hgrid">
       <div>
         <span class="pill">MAIN EVENT · CARD H✦P BANGKOK</span>
-        <h1>INK H<span class="g">✦</span>P</h1>
-        <p class="sub"><span class="l-th">Disney Lorcana Main Event ในงาน Card Hop Bangkok<br><span class="g">ทุกคนได้ Hyperia City 1 Pack</span> รางวัลแจกถึงที่ 24</span><span class="l-en">The Disney Lorcana Main Event at Card Hop Bangkok.<br><span class="g">Every player gets a Hyperia City Pack</span>, prizes down to 24th.</span></p>
+        <h1 aria-label="INK HOP">INK H<span class="g" aria-hidden="true">✦</span>P</h1>
+        <p class="sub"><span class="l-th">Disney Lorcana Main Event ในงาน <span style="white-space:nowrap">Card Hop Bangkok</span><br><span class="g">ทุกคนได้ Hyperia City 1 Pack</span> รางวัลแจกถึงที่ 24</span><span class="l-en">The Disney Lorcana Main Event at Card Hop Bangkok.<br><span class="g">Every player gets a Hyperia City Pack</span>, prizes down to 24th.</span></p>
         <div class="when">
           <b><span class="l-th">อาทิตย์ 13 ธ.ค.</span><span class="l-en">Sun 13 Dec</span></b>
           <span><span class="l-th">เช็คอิน 10:00 น. · Platinum Pop ชั้น M ราชดำริ</span><span class="l-en">Check in 10:00 · Platinum Pop, M Floor, Ratchadamri</span></span>
@@ -358,24 +362,25 @@ section{scroll-margin-top:64px}
         <span class="kicker" style="margin:0">MAIN EVENT</span>
         <h3>Core Constructed · Bo1</h3>
         <div class="meta"><span class="l-th">อาทิตย์ 13 ธ.ค. · เช็คอิน 10:00 น.</span><span class="l-en">Sun 13 Dec · check in 10:00</span></div>
+        <span class="save"><span class="l-th">ลงล่วงหน้าประหยัด 90 ฿</span><span class="l-en">Save 90 ฿ by pre registering</span></span>
         <div class="price">360 ฿ <small><span class="l-th">ล่วงหน้า · หน้างาน 450 ฿</span><span class="l-en">pre register · 450 ฿ walk in</span></small></div>
         <a class="btn primary" data-link="main" href="#register" target="_blank" rel="noopener"><span class="l-th">สมัคร Main Event</span><span class="l-en">Register for the Main Event</span></a>
         <a class="btn ghost" data-fallback="main" href="https://www.facebook.com/AnubisCardsandCraft" target="_blank" rel="noopener" hidden><span class="l-th">สมัครผ่านโพสต์บนเพจ Facebook</span><span class="l-en">Register via our Facebook post</span></a>
       </div>
       <div class="soft">
-        <span class="kicker" style="margin:0">SIDE EVENT · RUN 1</span>
+        <span class="kicker" style="margin:0"><span class="l-th">SIDE EVENT · รอบบ่าย</span><span class="l-en">SIDE EVENT · AFTERNOON</span></span>
         <h3>Infinity · Bo1</h3>
         <div class="meta"><span class="l-th">13:30 ถึง 17:00 น.</span><span class="l-en">13:30 to 17:00</span></div>
         <div class="price">300 ฿</div>
-        <a class="btn primary" data-link="side1" href="#register" target="_blank" rel="noopener" hidden><span class="l-th">สมัครรอบที่ 1</span><span class="l-en">Register for Run 1</span></a>
+        <a class="btn primary" data-link="side1" href="#register" target="_blank" rel="noopener" hidden><span class="l-th">สมัครรอบบ่าย</span><span class="l-en">Register, afternoon run</span></a>
         <div class="soon" data-soon="side1"><span class="l-th">เปิดลงทะเบียนเร็ว ๆ นี้</span><span class="l-en">Registration opens soon</span></div>
       </div>
       <div class="soft">
-        <span class="kicker" style="margin:0">SIDE EVENT · RUN 2</span>
+        <span class="kicker" style="margin:0"><span class="l-th">SIDE EVENT · รอบเย็น</span><span class="l-en">SIDE EVENT · EVENING</span></span>
         <h3>Infinity · Bo1</h3>
         <div class="meta"><span class="l-th">16:30 ถึง 20:00 น.</span><span class="l-en">16:30 to 20:00</span></div>
         <div class="price">300 ฿</div>
-        <a class="btn primary" data-link="side2" href="#register" target="_blank" rel="noopener" hidden><span class="l-th">สมัครรอบที่ 2</span><span class="l-en">Register for Run 2</span></a>
+        <a class="btn primary" data-link="side2" href="#register" target="_blank" rel="noopener" hidden><span class="l-th">สมัครรอบเย็น</span><span class="l-en">Register, evening run</span></a>
         <div class="soon" data-soon="side2"><span class="l-th">เปิดลงทะเบียนเร็ว ๆ นี้</span><span class="l-en">Registration opens soon</span></div>
       </div>
     </div>
@@ -391,7 +396,7 @@ section{scroll-margin-top:64px}
     <div class="facts">
       <div class="fact"><div class="k"><span class="l-th">ฟอร์แมต</span><span class="l-en">FORMAT</span></div><div class="v">Core Constructed</div></div>
       <div class="fact"><div class="k"><span class="l-th">รูปแบบ</span><span class="l-en">MATCHES</span></div><div class="v"><span class="l-th">Bo1 ทุกรอบ รวม Top 8</span><span class="l-en">Bo1 every round, Top 8 too</span></div></div>
-      <div class="fact"><div class="k"><span class="l-th">ค่าสมัคร</span><span class="l-en">ENTRY</span></div><div class="v"><span class="l-th">ล่วงหน้า 360 ฿ · หน้างาน 450 ฿</span><span class="l-en">360 ฿ pre · 450 ฿ walk in</span></div></div>
+      <div class="fact"><div class="k"><span class="l-th">ค่าสมัคร</span><span class="l-en">ENTRY</span></div><div class="v"><span class="l-th">ล่วงหน้า 360 ฿<br>หน้างาน 450 ฿</span><span class="l-en">360 ฿ pre register<br>450 ฿ walk in</span></div></div>
       <div class="fact"><div class="k"><span class="l-th">เช็คอิน</span><span class="l-en">CHECK IN</span></div><div class="v"><span class="l-th">10:00 น.</span><span class="l-en">10:00</span></div></div>
     </div>
     <div class="gift">
@@ -428,14 +433,14 @@ section{scroll-margin-top:64px}
   <div class="wrap">
     <span class="kicker">SUN 13 DEC</span>
     <h2><span class="l-th">ตารางวันแข่ง</span><span class="l-en">Day schedule</span></h2>
-<div class="tl card" aria-label="Day at a glance">
+<div class="tl card" role="group" aria-label="Day at a glance">
       <div class="tl-head"><b><span class="l-th">ภาพรวมทั้งวัน</span><span class="l-en">The day at a glance</span></b>
         <span class="legend"><i class="k-r"></i><span class="l-th">แข่ง</span><span class="l-en">Rounds</span> <i class="k-b"></i><span class="l-th">พัก</span><span class="l-en">Break</span> <i class="k-t"></i>Top 8 <i class="k-s"></i>Side Event</span></div>
       <div class="tl-scroll"><div class="tl-body">
         <div class="tl-grid"><i style="left:0.0%"></i><i style="left:10.0%"></i><i style="left:20.0%"></i><i style="left:30.0%"></i><i style="left:40.0%"></i><i style="left:50.0%"></i><i style="left:60.0%"></i><i style="left:70.0%"></i><i style="left:80.0%"></i><i style="left:90.0%"></i><i style="left:100.0%"></i></div>
         <div class="lane"><div class="ln"><span class="l-th">Main Event</span><span class="l-en">Main Event</span></div><div class="track"><div class="seg b" style="left:0.0%;width:10.0%"><span class="l-th">เช็คอิน</span><span class="l-en">Check in</span></div><div class="seg r" style="left:10.0%;width:21.667%"><span class="l-th">รอบ 1 ถึง 3</span><span class="l-en">R1 to R3</span></div><div class="seg b" style="left:31.667%;width:8.333%"><span class="l-th">พัก</span><span class="l-en">Lunch</span></div><div class="seg r" style="left:40.0%;width:26.667%"><span class="l-th">รอบ 4 ถึง 7</span><span class="l-en">R4 to R7</span></div><div class="seg t" style="left:66.667%;width:23.333%"><span class="l-th">Top 8 ถึงชิง</span><span class="l-en">Top 8 to Finals</span></div></div></div>
-        <div class="lane"><div class="ln"><span class="l-th">Side รอบ 1</span><span class="l-en">Side Run 1</span></div><div class="track"><div class="seg s" style="left:35.0%;width:35.0%"><span class="l-th">13:30 ถึง 17:00</span><span class="l-en">13:30 to 17:00</span></div></div></div>
-        <div class="lane"><div class="ln"><span class="l-th">Side รอบ 2</span><span class="l-en">Side Run 2</span></div><div class="track"><div class="seg s" style="left:65.0%;width:35.0%"><span class="l-th">16:30 ถึง 20:00</span><span class="l-en">16:30 to 20:00</span></div></div></div>
+        <div class="lane"><div class="ln"><span class="l-th">Side รอบบ่าย</span><span class="l-en">Side, afternoon</span></div><div class="track"><div class="seg s" style="left:35.0%;width:35.0%"><span class="l-th">13:30 ถึง 17:00</span><span class="l-en">13:30 to 17:00</span></div></div></div>
+        <div class="lane"><div class="ln"><span class="l-th">Side รอบเย็น</span><span class="l-en">Side, evening</span></div><div class="track"><div class="seg s" style="left:65.0%;width:35.0%"><span class="l-th">16:30 ถึง 20:00</span><span class="l-en">16:30 to 20:00</span></div></div></div>
         <div class="ticks"><span style="left:0.0%">10:00</span><span style="left:20.0%">12:00</span><span style="left:40.0%">14:00</span><span style="left:60.0%">16:00</span><span style="left:80.0%">18:00</span><span style="left:100.0%">20:00</span></div></div>
       </div>
       <div class="tl-hint"><span class="l-th">เลื่อนซ้ายขวาเพื่อดูทั้งวัน</span><span class="l-en">Swipe sideways to see the whole day</span></div>
@@ -461,8 +466,8 @@ section{scroll-margin-top:64px}
       <div class="soft">
         <span class="kicker">SIDE EVENT · INFINITY</span>
         <ul class="rows">
-          <li><time>13:30</time><span class="d"><span class="l-th">รอบที่ 1 ถึง 17:00 น.</span><span class="l-en">Run 1, until 17:00</span></span></li>
-          <li><time>16:30</time><span class="d"><span class="l-th">รอบที่ 2 ถึง 20:00 น.</span><span class="l-en">Run 2, until 20:00</span></span></li>
+          <li><time>13:30</time><span class="d"><span class="l-th">รอบบ่าย ถึง 17:00 น.</span><span class="l-en">Afternoon run, until 17:00</span></span></li>
+          <li><time>16:30</time><span class="d"><span class="l-th">รอบเย็น ถึง 20:00 น.</span><span class="l-en">Evening run, until 20:00</span></span></li>
         </ul>
         <p class="note"><span class="l-th">Card Hop Bangkok เปิด 12 ถึง 13 ธ.ค. 10:00 ถึง 21:00 น. INK H✦P แข่งวันอาทิตย์ 13 ธ.ค. วันเดียว</span><span class="l-en">Card Hop Bangkok is open 12 to 13 Dec, 10:00 to 21:00. INK H✦P runs on Sunday 13 Dec only.</span></p>
       </div>
@@ -481,8 +486,8 @@ section{scroll-margin-top:64px}
         <div class="price br" style="font-size:44px;color:var(--gold);line-height:1">300 ฿ <span style="font-family:var(--body);font-size:18px;color:var(--paper);font-weight:700">· Bo1</span></div>
         <p style="margin:8px 0 0;font-weight:700;font-size:19px"><span class="l-th">ทุกคนได้ Infinity Booster Pack 1 Pack (Set 5 ถึง 8)</span><span class="l-en">Every player gets 1 Infinity Booster Pack (Set 5 to 8)</span></p>
         <div class="runs">
-          <div class="soft run"><div class="h"><span class="l-th">รอบที่ 1</span><span class="l-en">Run 1</span></div><div class="t"><span class="l-th">13:30 ถึง 17:00 น.</span><span class="l-en">13:30 to 17:00</span></div></div>
-          <div class="soft run"><div class="h"><span class="l-th">รอบที่ 2</span><span class="l-en">Run 2</span></div><div class="t"><span class="l-th">16:30 ถึง 20:00 น.</span><span class="l-en">16:30 to 20:00</span></div></div>
+          <div class="soft run"><div class="h"><span class="l-th">รอบบ่าย</span><span class="l-en">Afternoon run</span></div><div class="t"><span class="l-th">13:30 ถึง 17:00 น.</span><span class="l-en">13:30 to 17:00</span></div></div>
+          <div class="soft run"><div class="h"><span class="l-th">รอบเย็น</span><span class="l-en">Evening run</span></div><div class="t"><span class="l-th">16:30 ถึง 20:00 น.</span><span class="l-en">16:30 to 20:00</span></div></div>
         </div>
         <a class="btn ghost" href="#register"><span class="l-th">ดูการลงทะเบียน</span><span class="l-en">See registration</span></a>
       </div>
@@ -599,7 +604,11 @@ const LINKS = {
     root.dataset.lang = l; root.lang = l === "en" ? "en" : "th";
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
   }
-  setLang("both");
+  let saved = null;
+  try { saved = localStorage.getItem("inkhop-lang2"); } catch (e) {}
+  setLang(saved === "en" ? "en" : "th");
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); try { localStorage.setItem("inkhop-lang2", b.dataset.lang); } catch (e) {} }); });
+  document.querySelectorAll(".l-en").forEach(function (e) { e.lang = "en"; });
 
   // sticky register bar: show after the hero, hide while the registration cards are on screen
   const bar = document.getElementById("regbar");
@@ -611,7 +620,7 @@ const LINKS = {
   function upd() { const on = heroOut && !regIn; bar.classList.toggle("show", on); bar.setAttribute("aria-hidden", String(!on)); }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(hero);
-    new IntersectionObserver(function (e) { regIn = e[0].isIntersecting; upd(); }).observe(reg);
+    new IntersectionObserver(function (e) { regIn = e[0].isIntersecting; upd(); }, { rootMargin: "-64px 0px 0px 0px" }).observe(reg);
     // highlight the section in view in the nav
     const links = Array.from(document.querySelectorAll(".snav a"));
     const map = new Map(links.map(function (a) { return [a.getAttribute("href").slice(1), a]; }));
