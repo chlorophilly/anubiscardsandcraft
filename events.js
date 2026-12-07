@@ -8,7 +8,7 @@
   games:     label + accent color (CI v3.0 game accents).
 */
 window.ANUBIS = {
-  updated: "2026-12-04",
+  updated: "2026-12-07",
   source: "https://www.facebook.com/AnubisCardsandCraft",
 
   games: {
@@ -222,6 +222,11 @@ window.ANUBIS = {
       detail: "Infinity Constructed, 28 seats, first come, first served. Door gift: 1 Infinity pack (Set 5 to 8) and a Minnie Mouse promo. Prizes: 1st and 2nd a The First Chapter booster (Set 1), 3rd a Winterspell booster (Set 11), 4th a Hyperia City booster (Set 14), 5th to 8th a deck box. The promo goes to players who finish at least 1 round. Runs twice: Tue 8 and Thu 10 Dec. Sign up in the Lorcana OpenChat (opens Fri 4 Dec, 13:00).",
       link: "https://line.me/ti/g2/0ZzAtnVpBzwzbNoA7lRW3YPKL8xV7fzdire42g",
       img: "img/events/lorcana-infinity-world-celebration.jpg" },
+    { date: "2026-12-09", game: "lorcana", title: "INK H✦P Live Q&A on Facebook", time: "18:00",
+      short: "All four organizing stores answer your questions about the Card Hop Lorcana Main Event, live.",
+      detail: "Facebook Live before INK H✦P, the Disney Lorcana Main Event at Card Hop Bangkok on Sun 13 Dec. Anubis Cards and Craft, Glorytale Guild, Magic Dojo and Quest Boardgames Cafe answer questions about the Main Event and the Infinity Side Event. Leave your questions in the comments.",
+      link: "https://anubiscardsandcraft.com/inkhop-2026/", linkLabel: { en: "INK H✦P details", th: "รายละเอียด INK H✦P", ja: "INK H✦P の詳細" },
+      img: "img/events/inkhop-live-9-dec.jpg" },
     { date: "2026-12-10", game: "lorcana", title: "Infinity World Celebration", time: "19:30", fee: "300 THB", tag: "competitive", major: true,
       short: "Infinity Constructed night. Every player gets a Minnie Mouse promo.",
       detail: "Infinity Constructed, 28 seats, first come, first served. Door gift: 1 Infinity pack (Set 5 to 8) and a Minnie Mouse promo. Prizes: 1st and 2nd a The First Chapter booster (Set 1), 3rd a Winterspell booster (Set 11), 4th a Hyperia City booster (Set 14), 5th to 8th a deck box. The promo goes to players who finish at least 1 round. Runs twice: Tue 8 and Thu 10 Dec. Sign up in the Lorcana OpenChat (opens Fri 4 Dec, 13:00).",
@@ -233,10 +238,10 @@ window.ANUBIS = {
       link: "https://line.me/ti/g2/0ZzAtnVpBzwzbNoA7lRW3YPKL8xV7fzdire42g",
       img: "img/events/december-dont-miss.jpg" },
     { date: "2026-12-13", game: "lorcana", title: "Card Hop Bangkok: Disney Lorcana Main Event", time: "10:00", major: true,
-      short: "We are at Card Hop Bangkok, Platinum Pop. Visit our booth and play the Lorcana Main Event.",
-      detail: "Not at the shop (the shop is closed that day): Card Hop Bangkok at Platinum Pop. Come say hi at the Anubis booth and join the Disney Lorcana Main Event.",
+      short: "INK H✦P at Card Hop Bangkok: the Lorcana Main Event, plus an Infinity Side Event with a Minnie Mouse promo doorgift.",
+      detail: "Not at the shop (the shop is closed that day): Card Hop Bangkok at Platinum Pop, M Floor, Ratchadamri. Main Event: check in 10:00, 360 THB pre registered or 450 THB walk in, every player gets a Hyperia City pack and prizes go down to 24th. Side Event, World Celebration Infinity: Bo1, 300 THB, afternoon run 13:30 to 17:00 and evening run 16:30 to 20:00, Top 8 prizes in each run. Doorgift: a Minnie Mouse promo (play at least 1 round to receive it) and 1 Infinity pack (Set 5 to 8). Come say hi at the Anubis booth.",
       link: "https://anubiscardsandcraft.com/inkhop-2026/", linkLabel: { en: "INK H✦P details", th: "รายละเอียด INK H✦P", ja: "INK H✦P の詳細" },
-      img: "img/events/december-dont-miss.jpg" },
+      img: "img/events/inkhop-side-event-13-dec.jpg" },
     { date: "2026-12-20", game: "riftbound", title: "Radiance Summoner Skirmish II", time: "14:00", major: true,
       short: "The big Radiance showdown, with exclusive promo cards to win.",
       detail: "The big Radiance showdown at Anubis: a Riftbound tournament with exclusive promo cards to win. Sign-up details come with the event post.",
