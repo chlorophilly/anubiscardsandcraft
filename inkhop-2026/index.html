@@ -313,7 +313,7 @@ section{scroll-margin-top:64px}
         <div class="meta"><span class="l-th">อาทิตย์ 13 ธ.ค. · เช็คอิน 10:00 น.</span><span class="l-en">Sun 13 Dec · check in 10:00</span></div>
         <div class="price">360 ฿ <small><span class="l-th">ล่วงหน้า · หน้างาน 450 ฿</span><span class="l-en">pre register · 450 ฿ walk in</span></small></div>
         <a class="btn primary" data-link="main" href="#register" target="_blank" rel="noopener"><span class="l-th">สมัคร Main Event</span><span class="l-en">Register for the Main Event</span></a>
-        <div class="soon" data-soon="main" hidden><span class="l-th">ลิงก์ลงทะเบียนกำลังจะมา</span><span class="l-en">Registration link coming soon</span></div>
+        <a class="btn ghost" data-fallback="main" href="https://www.facebook.com/AnubisCardsandCraft" target="_blank" rel="noopener" hidden><span class="l-th">ลิงก์สมัครอยู่ในโพสต์บนเพจ Facebook</span><span class="l-en">Registration link is in our Facebook post</span></a>
       </div>
       <div class="soft">
         <span class="kicker" style="margin:0">SIDE EVENT · RUN 1</span>
@@ -545,8 +545,9 @@ const LINKS = {
     const a = document.querySelector('[data-link="' + k + '"]');
     const soon = document.querySelector('[data-soon="' + k + '"]');
     if (!a) return;
-    if (/^https:\/\//.test(url)) { a.href = url; a.hidden = false; if (soon) soon.hidden = true; }
-    else { a.hidden = true; if (soon) soon.hidden = false; }
+    const fb = document.querySelector('[data-fallback="' + k + '"]');
+    if (/^https:\/\//.test(url)) { a.href = url; a.hidden = false; if (soon) soon.hidden = true; if (fb) fb.hidden = true; }
+    else { a.hidden = true; if (soon) soon.hidden = false; if (fb) fb.hidden = false; }
   });
   const root = document.documentElement;
   function setLang(l) {
@@ -562,7 +563,8 @@ const LINKS = {
   // sticky register bar: show after the hero, hide while the registration cards are on screen
   const bar = document.getElementById("regbar");
   const barBtn = bar.querySelector("[data-regbar]");
-  if (/^https:\/\//.test(LINKS.main || "")) { barBtn.href = LINKS.main; barBtn.target = "_blank"; barBtn.rel = "noopener"; }
+  barBtn.target = "_blank"; barBtn.rel = "noopener";
+  barBtn.href = /^https:\/\//.test(LINKS.main || "") ? LINKS.main : "https://www.facebook.com/AnubisCardsandCraft";
   const hero = document.querySelector(".hero"), reg = document.getElementById("register");
   let heroOut = false, regIn = false;
   function upd() { const on = heroOut && !regIn; bar.classList.toggle("show", on); bar.setAttribute("aria-hidden", String(!on)); }
