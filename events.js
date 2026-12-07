@@ -235,6 +235,7 @@ window.ANUBIS = {
     { date: "2026-12-13", game: "lorcana", title: "Card Hop Bangkok: Disney Lorcana Main Event", time: "10:00", major: true,
       short: "We are at Card Hop Bangkok, Platinum Pop. Visit our booth and play the Lorcana Main Event.",
       detail: "Not at the shop (the shop is closed that day): Card Hop Bangkok at Platinum Pop. Come say hi at the Anubis booth and join the Disney Lorcana Main Event.",
+      link: "https://anubiscardsandcraft.com/inkhop-2026/", linkLabel: { en: "INK H✦P details", th: "รายละเอียด INK H✦P", ja: "INK H✦P の詳細" },
       img: "img/events/december-dont-miss.jpg" },
     { date: "2026-12-20", game: "riftbound", title: "Radiance Summoner Skirmish II", time: "14:00", major: true,
       short: "The big Radiance showdown, with exclusive promo cards to win.",
