@@ -169,6 +169,20 @@ footer{background:#070D33;padding-block:34px 44px;border-top:6px solid var(--gol
 .fine{margin-top:22px;font-size:14px;color:#A99F90}
 .fine a{color:#E6DCCB}
 
+/* section nav */
+.snav{position:sticky;top:0;z-index:50;background:rgba(11,22,64,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.snav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px;scroll-snap-type:x proximity}
+.snav .wrap::-webkit-scrollbar{display:none}
+.snav a{flex:none;scroll-snap-align:start;text-decoration:none;color:var(--paper);font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px;border:2px solid var(--line);white-space:nowrap}
+.snav a[aria-current="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+section{scroll-margin-top:64px}
+/* sticky register bar (phones) */
+.regbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;align-items:center;justify-content:space-between;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(11,22,64,.96);border-top:2px solid var(--gold);transform:translateY(110%);transition:transform .25s ease}
+.regbar.show{transform:none}
+.regbar .t{font-weight:700;font-size:15px;line-height:1.2}
+.regbar .t b{color:var(--gold);font-family:var(--display);font-size:20px}
+.regbar .btn{min-height:44px;padding:8px 16px;font-size:16px;width:auto}
+.totop{display:inline-block;margin-top:14px;color:#E6DCCB}
 @media (max-width:860px){
   .hgrid{grid-template-columns:1fr}
   .cast{position:absolute;right:-30px;top:70px;width:46%;min-height:0;opacity:.95;z-index:1}
@@ -180,13 +194,60 @@ footer{background:#070D33;padding-block:34px 44px;border-top:6px solid var(--gol
 @media (max-width:600px){
   .cast{display:none}
 }
+@media (max-width:720px){
+  .regbar{display:flex}
+  body{padding-bottom:76px}
+  section{padding-block:30px}
+  h2{font-size:clamp(26px,7vw,34px)}
+  .lede{margin-bottom:16px}
+  .reg{grid-template-columns:1fr 1fr !important;gap:10px}
+  .reg .card{grid-column:1 / -1}
+  .reg .soft{padding:14px}
+  .reg .soft h3{font-size:18px}
+  .reg .soft .price{font-size:28px}
+  .reg .soon{font-size:13px;min-height:44px;padding:6px 8px;white-space:nowrap}
+  .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:22px}
+  .cta-row .btn{width:100%;min-height:46px;font-size:16px;padding:10px 12px}
+  .cta-row .btn.primary{grid-column:1 / -1}
+  .facts{grid-template-columns:1fr 1fr !important;gap:8px;margin-bottom:14px}
+  .fact{padding:10px 12px}
+  .fact .v{font-size:17px}
+  .gift{padding:12px 14px;gap:12px}
+  .gift b{font-size:17px}
+  .prize-top{grid-template-columns:1fr 1fr !important;gap:10px}
+  .pz{padding:12px}
+  .pz .img{min-height:120px}
+  .pz .img img{max-height:130px}
+  .pz .what{font-size:17px}
+  .pz .more{font-size:14px}
+  .tiers{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px}
+  .tier{flex-direction:column;text-align:center;gap:4px;padding:10px 6px}
+  .tier .fan{width:70px;height:58px}
+  .tier .fan img{width:30px}
+  .tier .r{font-size:15px}
+  .tier .q{font-size:26px}
+  .extras{grid-template-columns:1fr 1fr !important;gap:8px}
+  .extras .soft{padding:12px}
+  .extras h3{font-size:16px}
+  .extras p{font-size:14px}
+  .rows li{padding:7px 0;gap:12px}
+  .rows time{font-size:18px;min-width:62px}
+  .rows .d{font-size:16px}
+  .card{padding:16px}
+  .check{grid-template-columns:1fr 1fr !important;gap:8px}
+  .check li{flex-direction:column;gap:6px;padding:10px 12px}
+  .check b{font-size:15px}
+  .check span{font-size:13px}
+  .steps b{font-size:17px}
+  .runs{grid-template-columns:1fr 1fr !important}
+  .run .t{font-size:18px}
+}
 @media (max-width:520px){
   body{font-size:16px}
   .badges{gap:10px}
   .badges figure{width:74px}
   .reg,.tiers,.facts{grid-template-columns:1fr}
   .cast{top:96px;width:44%}
-  .runs{grid-template-columns:1fr}
   .picks{grid-template-columns:repeat(3,minmax(0,1fr))}
   .btn{width:100%}
 }
@@ -227,6 +288,16 @@ footer{background:#070D33;padding-block:34px 44px;border-top:6px solid var(--gol
     </div>
   </div>
 </header>
+
+<nav class="snav" aria-label="Sections"><div class="wrap">
+  <a href="#register"><span class="l-th">ลงทะเบียน</span><span class="l-en">Register</span></a>
+  <a href="#prizes"><span class="l-th">รางวัล</span><span class="l-en">Prizes</span></a>
+  <a href="#timetable"><span class="l-th">ตารางเวลา</span><span class="l-en">Schedule</span></a>
+  <a href="#side-event">Side Event</a>
+  <a href="#getting-there"><span class="l-th">การเดินทาง</span><span class="l-en">Getting there</span></a>
+  <a href="#bring"><span class="l-th">เตรียมของ</span><span class="l-en">Checklist</span></a>
+  <a href="#live">Live Q&amp;A</a>
+</div></nav>
 
 <main>
 <!-- registration -->
@@ -456,6 +527,11 @@ footer{background:#070D33;padding-block:34px 44px;border-top:6px solid var(--gol
   </div>
 </footer>
 
+<div class="regbar" id="regbar" aria-hidden="true">
+  <div class="t"><span class="l-th">INK H✦P · อา. 13 ธ.ค.</span><span class="l-en">INK H✦P · Sun 13 Dec</span><br><b>360 ฿</b> <span class="l-th">ล่วงหน้า</span><span class="l-en">pre register</span></div>
+  <a class="btn primary" href="#register" data-regbar><span class="l-th">สมัคร Main Event</span><span class="l-en">Register</span></a>
+</div>
+
 <script>
 // Registration links: paste each Google Form link here. Empty means "opens soon".
 const LINKS = {
@@ -482,6 +558,31 @@ const LINKS = {
   try { saved = localStorage.getItem("inkhop-lang"); } catch (e) {}
   setLang(saved === "en" ? "en" : "th");
   document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
+
+  // sticky register bar: show after the hero, hide while the registration cards are on screen
+  const bar = document.getElementById("regbar");
+  const barBtn = bar.querySelector("[data-regbar]");
+  if (/^https:\/\//.test(LINKS.main || "")) { barBtn.href = LINKS.main; barBtn.target = "_blank"; barBtn.rel = "noopener"; }
+  const hero = document.querySelector(".hero"), reg = document.getElementById("register");
+  let heroOut = false, regIn = false;
+  function upd() { const on = heroOut && !regIn; bar.classList.toggle("show", on); bar.setAttribute("aria-hidden", String(!on)); }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(hero);
+    new IntersectionObserver(function (e) { regIn = e[0].isIntersecting; upd(); }).observe(reg);
+    // highlight the section in view in the nav
+    const links = Array.from(document.querySelectorAll(".snav a"));
+    const map = new Map(links.map(function (a) { return [a.getAttribute("href").slice(1), a]; }));
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.removeAttribute("aria-current"); });
+          const a = map.get(en.target.id);
+          if (a) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    map.forEach(function (a, id) { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
 })();
 </script>
 </body>
