@@ -137,7 +137,8 @@ h2{font-family:var(--body);font-weight:800;font-size:clamp(30px,5.4vw,46px);line
 /* directions */
 .dir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .map{position:relative;background:var(--ink);border:3px solid var(--gold);border-radius:20px;padding:16px;overflow:hidden}
-.map svg{width:100%;height:auto;display:block}
+.map{padding:0}
+.map iframe{display:block;width:100%;height:100%;min-height:300px;border:0;border-radius:17px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .steps li{display:flex;gap:14px;align-items:flex-start}
 .steps .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--ink);font-family:var(--display);font-size:22px;display:flex;align-items:center;justify-content:center}
@@ -448,21 +449,7 @@ section{scroll-margin-top:64px}
     <p class="lede"><span class="l-th">Platinum Pop ชั้น M ราชดำริ (ตึก The Market Bangkok เดิม) ในงาน Card Hop Bangkok</span><span class="l-en">Platinum Pop, M Floor, Ratchadamri (the former The Market Bangkok building), inside Card Hop Bangkok.</span></p>
     <div class="dir">
       <div class="map">
-        <svg viewBox="0 0 520 220" role="img" aria-label="Schematic map: BTS Chit Lom, CentralWorld, Sky Walk, Platinum Pop">
-          <rect x="0" y="150" width="520" height="26" fill="#1C2C6E"/>
-          <text x="10" y="168" fill="#FFF4E2" opacity=".55" font-family="Kanit" font-size="12">Ratchadamri Rd</text>
-          <path d="M70 110 L430 110" stroke="#FFB547" stroke-width="7" stroke-dasharray="1 12" stroke-linecap="round" fill="none"/>
-          <rect x="14" y="78" width="104" height="64" rx="12" fill="#2B3F8F" stroke="#FFF4E2" stroke-opacity=".6" stroke-width="2"/>
-          <text x="66" y="106" text-anchor="middle" fill="#FFF4E2" font-family="Kanit" font-weight="800" font-size="16">BTS</text>
-          <text x="66" y="126" text-anchor="middle" fill="#FFF4E2" font-family="Kanit" font-weight="800" font-size="16">Chit Lom</text>
-          <rect x="186" y="56" width="140" height="86" rx="12" fill="#1C2C6E" stroke="#FFF4E2" stroke-opacity=".4" stroke-width="2"/>
-          <text x="256" y="104" text-anchor="middle" fill="#FFF4E2" font-family="Kanit" font-weight="800" font-size="16">CentralWorld</text>
-          <rect x="376" y="36" width="134" height="106" rx="14" fill="#FFB547"/>
-          <text x="443" y="86" text-anchor="middle" fill="#0B1640" font-family="Kanit" font-weight="800" font-size="16">Platinum Pop</text>
-          <text x="443" y="108" text-anchor="middle" fill="#0B1640" font-family="Kanit" font-weight="800" font-size="16">M Floor</text>
-          <text x="350" y="100" text-anchor="middle" fill="#FFB547" font-family="Kanit" font-weight="700" font-size="12">Sky Walk</text>
-          <text x="10" y="210" fill="#FFF4E2" opacity=".6" font-family="Kanit" font-size="12">Not to scale</text>
-        </svg>
+        <iframe title="Google Maps: Platinum Pop (The Market Bangkok building), Ratchadamri" src="https://www.google.com/maps?q=The+Market+Bangkok+Ratchadamri&amp;hl=th&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
       <ol class="steps">
         <li><span class="n">1</span><div><b><span class="l-th">จาก BTS ชิดลม</span><span class="l-en">From BTS Chit Lom</span></b><span><span class="l-th">เดินประมาณ 5 ถึง 10 นาที</span><span class="l-en">About a 5 to 10 minute walk</span></span></div></li>
@@ -471,7 +458,7 @@ section{scroll-margin-top:64px}
         <li><span class="n">4</span><div><b><span class="l-th">ขึ้นชั้น M งาน Card Hop</span><span class="l-en">Go up to the M Floor, Card Hop</span></b><span><span class="l-th">เช็คอิน Main Event 10:00 น.</span><span class="l-en">Main Event check in at 10:00</span></span></div></li>
       </ol>
     </div>
-    <p style="margin-top:18px"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Platinum+Pop+Bangkok" target="_blank" rel="noopener"><span class="l-th">เปิดใน Google Maps</span><span class="l-en">Open in Google Maps</span></a></p>
+    <p style="margin-top:18px"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=The+Market+Bangkok+Ratchadamri" target="_blank" rel="noopener"><span class="l-th">เปิดใน Google Maps</span><span class="l-en">Open in Google Maps</span></a></p>
   </div>
 </section>
 
