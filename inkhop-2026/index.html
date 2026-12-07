@@ -183,6 +183,29 @@ footer{background:#070D33;padding-block:34px 44px;border-top:6px solid var(--gol
 .fine{margin-top:22px;font-size:14px;color:#A99F90}
 .fine a{color:#E6DCCB}
 
+/* day timeline */
+.tl{margin-bottom:16px}
+.tl-hint{display:none;font-size:13px;color:#E6DCCB;margin-top:6px}
+.tl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+.tl-head b{font-size:19px}
+.legend{font-size:14px;font-weight:600;color:#E6DCCB;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px}
+.k-r{background:var(--gold)} .k-b{background:#3A4A8F} .k-t{background:var(--cyan)} .k-s{background:var(--pink)}
+.tl-body{position:relative;padding-left:118px}
+.tl-grid{position:absolute;left:118px;right:0;top:0;bottom:26px;pointer-events:none}
+.tl-grid i{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,244,226,.10)}
+.lane{position:relative;display:flex;align-items:center;height:44px;margin-bottom:6px}
+.ln{position:absolute;left:-118px;width:110px;font-weight:700;font-size:15px;line-height:1.15}
+.track{position:relative;flex:1;height:36px;border-radius:10px;background:rgba(255,244,226,.04)}
+.seg{position:absolute;top:0;bottom:0;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:800;font-size:13px;line-height:1.1;text-align:center;padding:0 4px;color:var(--ink);white-space:nowrap}
+.seg.r{background:var(--gold)} .seg.b{background:#3A4A8F;color:var(--paper)} .seg.t{background:var(--cyan)} .seg.s{background:var(--pink)}
+.seg + .seg{border-left:2px solid var(--ink)}
+.ticks{position:relative;height:22px;margin-top:4px}
+.ticks span{position:absolute;transform:translateX(-50%);font-family:var(--display);font-size:13px;color:#E6DCCB}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+html[data-lang="both"] .seg .l-en,html[data-lang="both"] .ln .l-en{display:none}
+html[data-lang="both"] .legend .l-en{display:none}
 /* section nav */
 .snav{position:sticky;top:0;z-index:50;background:rgba(11,22,64,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
 .snav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px;scroll-snap-type:x proximity}
@@ -209,6 +232,12 @@ section{scroll-margin-top:64px}
   .cast{display:none}
 }
 @media (max-width:720px){
+  .tl-scroll{overflow-x:auto;margin:0 -16px;padding:0 16px 6px;scrollbar-width:thin}
+  .tl-body{min-width:640px;padding-left:96px}
+  .tl-grid{left:96px}
+  .ln{left:-96px;width:90px;font-size:13px}
+  .tl-hint{display:block}
+
   .regbar{display:flex}
   body{padding-bottom:76px}
   section{padding-block:30px}
@@ -280,7 +309,7 @@ section{scroll-margin-top:64px}
       <div class="logos">
         <img src="img/lorcana.webp" alt="Disney Lorcana" width="360" height="156">
         <img src="img/hyperia.webp" alt="Hyperia City" width="360" height="234">
-        <img class="ch" src="img/cardhop.webp" alt="Card Hop Bangkok" width="300" height="300">
+        <a href="https://www.facebook.com/profile.php?id=61594163247872" target="_blank" rel="noopener" aria-label="Card Hop Bangkok on Facebook"><img class="ch" src="img/cardhop.webp" alt="Card Hop Bangkok" width="300" height="300"></a>
       </div>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="both" aria-pressed="true">ไทย + EN</button>
@@ -400,6 +429,18 @@ section{scroll-margin-top:64px}
   <div class="wrap">
     <span class="kicker">SUN 13 DEC</span>
     <h2><span class="l-th">ตารางวันแข่ง</span><span class="l-en">Day schedule</span></h2>
+<div class="tl card" aria-label="Day at a glance">
+      <div class="tl-head"><b><span class="l-th">ภาพรวมทั้งวัน</span><span class="l-en">The day at a glance</span></b>
+        <span class="legend"><i class="k-r"></i><span class="l-th">แข่ง</span><span class="l-en">Rounds</span> <i class="k-b"></i><span class="l-th">พัก</span><span class="l-en">Break</span> <i class="k-t"></i>Top 8 <i class="k-s"></i>Side Event</span></div>
+      <div class="tl-scroll"><div class="tl-body">
+        <div class="tl-grid"><i style="left:0.0%"></i><i style="left:10.0%"></i><i style="left:20.0%"></i><i style="left:30.0%"></i><i style="left:40.0%"></i><i style="left:50.0%"></i><i style="left:60.0%"></i><i style="left:70.0%"></i><i style="left:80.0%"></i><i style="left:90.0%"></i><i style="left:100.0%"></i></div>
+        <div class="lane"><div class="ln"><span class="l-th">Main Event</span><span class="l-en">Main Event</span></div><div class="track"><div class="seg b" style="left:0.0%;width:10.0%"><span class="l-th">เช็คอิน</span><span class="l-en">Check in</span></div><div class="seg r" style="left:10.0%;width:21.667%"><span class="l-th">รอบ 1 ถึง 3</span><span class="l-en">R1 to R3</span></div><div class="seg b" style="left:31.667%;width:8.333%"><span class="l-th">พัก</span><span class="l-en">Lunch</span></div><div class="seg r" style="left:40.0%;width:26.667%"><span class="l-th">รอบ 4 ถึง 7</span><span class="l-en">R4 to R7</span></div><div class="seg t" style="left:66.667%;width:23.333%"><span class="l-th">Top 8 ถึงชิง</span><span class="l-en">Top 8 to Finals</span></div></div></div>
+        <div class="lane"><div class="ln"><span class="l-th">Side รอบ 1</span><span class="l-en">Side Run 1</span></div><div class="track"><div class="seg s" style="left:35.0%;width:35.0%"><span class="l-th">13:30 ถึง 17:00</span><span class="l-en">13:30 to 17:00</span></div></div></div>
+        <div class="lane"><div class="ln"><span class="l-th">Side รอบ 2</span><span class="l-en">Side Run 2</span></div><div class="track"><div class="seg s" style="left:65.0%;width:35.0%"><span class="l-th">16:30 ถึง 20:00</span><span class="l-en">16:30 to 20:00</span></div></div></div>
+        <div class="ticks"><span style="left:0.0%">10:00</span><span style="left:20.0%">12:00</span><span style="left:40.0%">14:00</span><span style="left:60.0%">16:00</span><span style="left:80.0%">18:00</span><span style="left:100.0%">20:00</span></div></div>
+      </div>
+      <div class="tl-hint"><span class="l-th">เลื่อนซ้ายขวาเพื่อดูทั้งวัน</span><span class="l-en">Swipe sideways to see the whole day</span></div>
+    </div>
     <div class="tt">
       <div class="card">
         <span class="kicker">MAIN EVENT</span>
@@ -476,7 +517,7 @@ section{scroll-margin-top:64px}
         <li><span class="n">4</span><div><b><span class="l-th">ขึ้นชั้น M งาน Card Hop</span><span class="l-en">Go up to the M Floor, Card Hop</span></b><span><span class="l-th">เช็คอิน Main Event 10:00 น.</span><span class="l-en">Main Event check in at 10:00</span></span></div></li>
       </ol>
     </div>
-    <p style="margin-top:18px"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=The+Market+Bangkok+Ratchadamri" target="_blank" rel="noopener"><span class="l-th">เปิดใน Google Maps</span><span class="l-en">Open in Google Maps</span></a></p>
+    <p style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=The+Market+Bangkok+Ratchadamri" target="_blank" rel="noopener"><span class="l-th">เปิดใน Google Maps</span><span class="l-en">Open in Google Maps</span></a><a class="btn ghost" href="https://www.facebook.com/profile.php?id=61594163247872" target="_blank" rel="noopener"><span class="l-th">เพจงาน Card Hop Bangkok</span><span class="l-en">Card Hop Bangkok event page</span></a></p>
   </div>
 </section>
 
@@ -528,7 +569,7 @@ section{scroll-margin-top:64px}
         <div class="spons"><span><img src="img/kardiko.webp" alt="Kardiko" width="240" height="112"></span><span><img src="img/saka.webp" alt="Saka Saka" width="160" height="160"></span></div>
       </div>
     </div>
-    <p class="fine"><span class="l-th">INK H✦P จัดโดย 4 ร้านในงาน Card Hop Bangkok · ไม่ได้เป็นงานที่จัดหรือรับรองโดย Disney หรือ Ravensburger · </span><span class="l-en">INK H✦P is run by four stores at Card Hop Bangkok. Not organized or endorsed by Disney or Ravensburger. · </span><a href="/">anubiscardsandcraft.com</a></p>
+    <p class="fine"><a href="https://www.facebook.com/profile.php?id=61594163247872" target="_blank" rel="noopener">Card Hop Bangkok · Facebook</a><br><span class="l-th">INK H✦P จัดโดย 4 ร้านในงาน Card Hop Bangkok · ไม่ได้เป็นงานที่จัดหรือรับรองโดย Disney หรือ Ravensburger · </span><span class="l-en">INK H✦P is run by four stores at Card Hop Bangkok. Not organized or endorsed by Disney or Ravensburger. · </span><a href="/">anubiscardsandcraft.com</a></p>
   </div>
 </footer>
 
