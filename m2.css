@@ -72,6 +72,13 @@ html.motion .sec-head h2::after { background: var(--cream); }
 .ticker { background: var(--gold-band); border: 0; }
 .ticker-track span { font-weight: 900; font-style: normal; color: #0B0A0C; }
 
+/* ---------- New Year thank you note ---------- */
+.thanks.m2sec > .wrap { padding-block: clamp(36px, 5vw, 72px) 0; }
+.thanks h2 { font: 900 clamp(28px, 4.4vw, 60px)/1 var(--display); text-transform: uppercase; letter-spacing: -.01em; color: var(--cream); margin: 14px 0 12px; max-width: 22ch; }
+.thanks h2 .l-th, .thanks h2 .l-ja { text-transform: none; font-size: .84em; line-height: 1.25; }
+.thanks .nb { display: inline-block; }
+.thanks p { margin: 0; max-width: 60ch; color: var(--n200); }
+
 /* ---------- calendar: the THIS WEEK board ---------- */
 .week { display: block; grid-template-columns: none; border-top: 1.5px solid var(--cream); }
 .day {
@@ -109,7 +116,7 @@ html.motion .sec-head h2::after { background: var(--cream); }
 .star-badge { color: var(--gold); }
 .empty { font: 400 13px/1.4 var(--mono); color: var(--n500); padding: 12px 0; letter-spacing: .04em; }
 .shut { background: var(--gold-band); color: #0B0A0C; padding: 12px 16px; flex: 1 1 100%; font: 600 13px/1.4 var(--body); }
-.shut b { font: 900 18px/1 var(--display); text-transform: uppercase; display: block; margin-bottom: 4px; }
+.shut b { color: inherit; font: 900 18px/1 var(--display); text-transform: uppercase; display: block; margin-bottom: 4px; }
 .seg, .today-btn, .icon-btn, .chip { background: transparent; }
 .seg button[aria-pressed="true"] { background: var(--gold); }
 .cal-nav .range { font: 700 14px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }

@@ -1027,6 +1027,20 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
   </div>
 </div>
 
+<!-- THANK YOU 2026 (New Year note, comes down by itself after data-until) -->
+<section id="thanks" class="thanks m2sec" data-until="2027-01-31" aria-labelledby="thanks-h">
+  <div class="vband" aria-hidden="true"><span>THANK YOU</span></div>
+  <div class="wrap">
+    <span class="sec-num">2026 ✦ 2027</span>
+    <h2 id="thanks-h"><span class="l-en">Thank you for playing with us in 2026</span><span class="l-th" lang="th">ขอบคุณที่มาเล่นด้วยกันตลอดปี 2026 ครับ</span><span class="l-ja" lang="ja">2026年も一緒に遊んでくれて、<span class="nb">ありがとうございました</span></span></h2>
+    <p>
+      <span class="l-en">You came to compete, to find a card, or just to hang out, and every visit made our year. Let's play even more in 2027.</span>
+      <span class="l-th" lang="th">บางคนมาแข่ง บางคนมาหาการ์ด บางคนแค่แวะมานั่งเล่นนั่งคุยกัน เราดีใจทุกครั้งที่ได้เจอครับ ปี 2027 มาเล่นด้วยกันอีกนะครับ</span>
+      <span class="l-ja" lang="ja">大会に出た人も、カードを探しに来た人も、ふらっと遊びに来た人も。みなさんのおかげで、とてもいい一年になりました。2027年も一緒に遊びましょう。</span>
+    </p>
+  </div>
+</section>
+
 <!-- CALENDAR -->
 <section id="calendar" class="m2sec">
   <div class="vband" aria-hidden="true"><span>THIS WEEK</span></div>
@@ -1712,12 +1726,12 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
   const active = new Set(Object.keys(games));
   const eventsOn = (ymd) => {
     const dated = D.dated.filter(e => e.date === ymd);
-    const covered = new Set(dated.map(e => e.game));
+    const covered = new Set(dated.filter(e => !e.keepWeekly).map(e => e.game));
     const rec = D.recurring.filter(r => r.dow === dow(ymd) && !covered.has(r.game) && ymd > D.updated.slice(0, 10) && ymd > lastDated && !closedOn(ymd))
       .map(r => ({ ...r, date: ymd, weekly: true }));
     return [...dated, ...rec].filter(e => active.has(e.game)).sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
   };
-  const lastDated = D.dated.filter(e => !e.major).map(e => e.date).sort().pop() || D.updated;
+  const lastDated = D.dated.filter(e => !e.major && !e.keepWeekly).map(e => e.date).sort().pop() || D.updated;
 
   const t12 = (t) => { if (!t || !/^\d\d:\d\d$/.test(t)) return t || ''; let h = +t.slice(0, 2); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${t.slice(3)} ${ap}`; };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1837,7 +1851,7 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
   };
 
   /* ---------- big events: expiry, open/close, galleries, "in N days" ---------- */
-  { const v = $('#vend'); if (v && todayYMD > v.dataset.until) v.remove(); }
+  ['#vend', '#thanks'].forEach(id => { const v = $(id); if (v && todayYMD > v.dataset.until) v.remove(); });
   (() => {
     const sec = $('#big'); if (!sec) return;
     $$('.bx', sec).forEach(bx => { if (bx.dataset.until && todayYMD > bx.dataset.until) bx.remove(); });
@@ -1920,18 +1934,20 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
   };
 
   const renderNotice = () => {
-    const soon = (D.closed || []).filter(c => c.date >= todayYMD && c.date <= addDays(todayYMD, 7)).map(c => c.date).sort();
+    const soon = (D.closed || []).filter(c => c.date >= todayYMD && c.date <= addDays(todayYMD, 7)).sort((a, b) => a.date.localeCompare(b.date));
     const el = $('#notice'); if (!el) return;
     if (!soon.length) { el.hidden = true; return; }
-    const days = soon.map(d => fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })).join(', ');
+    const days = soon.map(c => fmt(c.date, { weekday: 'short', day: 'numeric', month: 'short' })).join(', ');
+    const why = soon.every(c => c.holiday) ? esc(T(soon[0].en, soon[0].th, soon[0].ja)) : T('we are at an off-site event', 'ทีมไปจัดงานนอกร้าน', '外部イベント出展のため');
     el.hidden = false;
-    el.innerHTML = `<a href="#calendar"><b>${T('Heads up', 'แจ้งล่วงหน้า', 'お知らせ')}</b> ${T('Shop closed', 'ร้านปิด', '休業日')} ${days} ✦ ${T('we are at an off-site event', 'ทีมไปจัดงานนอกร้าน', '外部イベント出展のため')} ›</a>`;
+    el.innerHTML = `<a href="#calendar"><b>${T('Heads up', 'แจ้งล่วงหน้า', 'お知らせ')}</b> ${T('Shop closed', 'ร้านปิด', '休業日')} ${days} ✦ ${why} ›</a>`;
   };
   const renderTonight = () => {
     const el = $('#tonight'); if (!el) return;
     const { mins, shut, open } = shopState();
     const dot = `<i class="${open ? 'on' : ''}"></i>`;
     el.href = '#calendar';
+    if (shut && shut.holiday) { el.innerHTML = `${dot}<span>${T('Closed today', 'วันนี้ร้านปิด', '本日休業')} ✦ ${esc(T(shut.en, shut.th, shut.ja))}</span>`; return; }
     if (shut) { const where = T(shut.en, shut.th, shut.ja).replace(/^(ไปจัด|ไป)/, ''); el.innerHTML = `${dot}<span>${T('Closed today, we are at', 'วันนี้ร้านปิด ทีมไปออก', '本日休業、出展先:')} ${esc(where)}</span>`; return; }
     const head = open ? T('Open now until 22:00', 'เปิดอยู่ถึง 22:00 น.', '営業中 22:00まで') : mins < 840 ? T('Opens today at 14:00', 'วันนี้เปิด 14:00 น.', '本日14:00開店') : T('Closed for today', 'วันนี้ปิดแล้ว', '本日の営業は終了');
     const left = eventsOn(todayYMD).filter(e => e.time && (+e.time.slice(0, 2) * 60 + +e.time.slice(3)) > mins - 60)

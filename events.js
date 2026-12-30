@@ -8,7 +8,7 @@
   games:     label + accent color (CI v3.0 game accents).
 */
 window.ANUBIS = {
-  updated: "2026-12-07",
+  updated: "2026-12-31",
   source: "https://www.facebook.com/AnubisCardsandCraft",
 
   games: {
@@ -31,19 +31,20 @@ window.ANUBIS = {
     { dow: 0, game: "riftbound", title: "Nexus Night 1v1 (Bo3)",    time: "14:00", note: "Register ahead on Playriftbound with your Riot ID" }
   ],
 
-  // closed: days the shop itself is shut (off-site events). Shown in the calendar, the status pill and a notice bar.
+  // closed: days the shop itself is shut (off-site events, or holiday: true for a holiday). Shown in the calendar, the status pill and a notice bar.
   closed: [
     { date: "2026-10-25", en: "Siam@Siam Design Hotel for the Lorcana Prerelease", th: "งาน Lorcana Prerelease ที่ Siam@Siam Design Hotel", ja: "Siam@Siam Design Hotel(ロルカナのプレリリース)" },
     { date: "2026-10-31", en: "Radiance Rift Rumble at Samyan Mitrtown, Lorcana Challenge Bangkok at The Mall Bangkae", th: "ไปงาน Radiance Rift Rumble ที่สามย่านมิตรทาวน์ และ Lorcana Challenge Bangkok ที่เดอะมอลล์บางแค", ja: "サムヤーン・ミットタウンのRadiance Rift Rumbleと、ザ・モール・バンケーのLorcana Challenge Bangkokに出展" },
     { date: "2026-11-01", en: "Card and Collectibles Carnival at Samyan Mitrtown, Lorcana Challenge Bangkok at The Mall Bangkae", th: "ไปงาน Card and Collectibles Carnival ที่สามย่านมิตรทาวน์ และ Lorcana Challenge Bangkok ที่เดอะมอลล์บางแค", ja: "サムヤーン・ミットタウンのCard and Collectibles Carnivalと、ザ・モール・バンケーのLorcana Challenge Bangkokに出展" },
     { date: "2026-12-13", en: "Card Hop Bangkok at Platinum Pop (Disney Lorcana Main Event)", th: "ไปออกบูธงาน Card Hop Bangkok ที่ Platinum Pop (Disney Lorcana Main Event)", ja: "Card Hop Bangkok(Platinum Pop)に出展中(ディズニー・ロルカナ メインイベント)" },
-    { date: "2026-12-30", en: "New Year holiday, back on Sat 2 Jan", th: "หยุดช่วงปีใหม่ กลับมาเปิดเสาร์ที่ 2 ม.ค.", ja: "年末年始休業、1月2日(土)から通常営業" },
-    { date: "2026-12-31", en: "New Year holiday, back on Sat 2 Jan", th: "หยุดช่วงปีใหม่ กลับมาเปิดเสาร์ที่ 2 ม.ค.", ja: "年末年始休業、1月2日(土)から通常営業" },
-    { date: "2027-01-01", en: "New Year holiday, back on Sat 2 Jan", th: "หยุดช่วงปีใหม่ กลับมาเปิดเสาร์ที่ 2 ม.ค.", ja: "年末年始休業、1月2日(土)から通常営業" }
+    { date: "2026-12-30", holiday: true, en: "New Year holiday, back on Sat 2 Jan", th: "หยุดช่วงปีใหม่ กลับมาเปิดเสาร์ที่ 2 ม.ค.", ja: "年末年始休業、1月2日(土)から通常営業" },
+    { date: "2026-12-31", holiday: true, en: "New Year holiday, back on Sat 2 Jan", th: "หยุดช่วงปีใหม่ กลับมาเปิดเสาร์ที่ 2 ม.ค.", ja: "年末年始休業、1月2日(土)から通常営業" },
+    { date: "2027-01-01", holiday: true, en: "New Year holiday, back on Sat 2 Jan", th: "หยุดช่วงปีใหม่ กลับมาเปิดเสาร์ที่ 2 ม.ค.", ja: "年末年始休業、1月2日(土)から通常営業" }
   ],
 
   // short: optional one-line summary for the Big nights cards (the full detail shows in the pop-up).
   // linkLabel: optional { en, th, ja } text for the link button (defaults to Sign up).
+  // keepWeekly: optional true for one event added ahead of its week. The usual weekly slots stay visible around it.
   // link: optional sign-up URL (https only). LINE links get a "Sign up in the LINE group" button, others "Sign up".
   dated: [
     // Week of Oct 19 to 25 (FB weekly post "THIS WEEK'S LINEUP IS STACKED!", 2026-10-19; Oct 2026 calendar post for closures; Fri 23 changed per FB "LAST DAY OF PRE-RIFT!" and Philly via Anubis Studio, 2026-10-23)
@@ -275,6 +276,67 @@ window.ANUBIS = {
     { date: "2026-12-26", game: "lorcana", title: "X'mas Lorcana Gift Exchange", time: "14:00", major: true,
       short: "A cozy Christmas party for the Lorcana community.",
       detail: "Christmas with the Lorcana community: a cozy holiday party, fun activities and a year-end get-together. Details come with the event post.",
-      img: "img/events/december-dont-miss.jpg" }
+      img: "img/events/december-dont-miss.jpg" },
+
+    // Week of Dec 28 to Jan 3 (FB weekly post "CLOSE OUT 2026. KICK OFF 2027. PLAY WITH US.", 2026-12-28). Pack Rush at 14:00 as on the posted graphic, the post text says 13:00 but the shop reopens at 14:00.
+    { date: "2027-01-02", game: "lorcana", title: "Pack Rush", time: "14:00", fee: "450 THB", tag: "competitive", major: true,
+      short: "No deck? No problem. Open 2 packs and start playing right away.",
+      detail: "Pack Rush: open 2 booster packs (Set 3 to 14, they are your door gift) and start playing right away. Prize: 1 booster pack for each of the Top 8. 32 seats, first come, first served. Sign up in the Lorcana OpenChat (registration is open).",
+      link: "https://line.me/ti/g2/0ZzAtnVpBzwzbNoA7lRW3YPKL8xV7fzdire42g" },
+    { date: "2027-01-03", game: "riftbound", title: "Nexus Night 1v1 (Bo3)", time: "14:00", fee: "300 THB", tag: "competitive",
+      detail: "Standard Constructed, Best of 3. Sunday Special: double prizes and promos. Door gift: 1 booster pack. Prizes: 2 boosters for 1st and 2nd, 1 booster for 3rd and 4th, based on 24 or more players. Radiance Nexus Night promo pack for everyone, plus extra promo packs for 1st to 8th depending on turnout. Sign up on Playriftbound with your Riot ID (registration is open)." },
+
+    // Week of Jan 4 to 10 (Canva "WEEK JAN27" M2 pages, read 2026-12-30, before the FB weekly post)
+    { date: "2027-01-04", game: "pokemon", title: "Gym Battle I", time: "15:00", fee: "150 THB", tag: "competitive",
+      detail: "Standard, 60-card deck, Swiss 3 rounds of 25 minutes. Two runs today: 15:00 and 19:00. Door gift: 2 packs of พายุคู่คลื่นพลัง. Prizes: 1st 4 packs, 2nd 2 packs, 3rd and 4th 1 pack each (พายุคู่คลื่นพลัง), based on 8 players. Promo: 1 to 3 promo packs by wins. Sign up in the Anubis Pokémon LINE group.",
+      link: "https://line.me/ti/g/gRN8d6R8q8" },
+    { date: "2027-01-04", game: "pokemon", title: "Gym Battle II", time: "19:00", fee: "150 THB", tag: "competitive",
+      detail: "Standard, 60-card deck, Swiss 3 rounds of 25 minutes. Two runs today: 15:00 and 19:00. Door gift: 2 packs of พายุคู่คลื่นพลัง. Prizes: 1st 4 packs, 2nd 2 packs, 3rd and 4th 1 pack each (พายุคู่คลื่นพลัง), based on 8 players. Promo: 1 to 3 promo packs by wins. Sign up in the Anubis Pokémon LINE group.",
+      link: "https://line.me/ti/g/gRN8d6R8q8" },
+    { date: "2027-01-05", game: "lorcana", title: "Casual Lorcana Night", time: "19:30", fee: "250 THB", tag: "casual",
+      detail: "Core Constructed (Set 9 to 14) or Coconut, or Pack Rush with packs from Set 3 to 8 for 450 THB. New players at 19:00 for Learn to Play. Walk in, no sign-up needed." },
+    { date: "2027-01-06", game: "mtg", title: "Cube Draft", time: "19:00", fee: "150 THB", tag: "competitive",
+      detail: "Draft a custom Foundations cube, up to 8 players. No deck needed. New to Magic? Come before 19:00 and we will teach you the basics. Door gift: 1 random promo card. Prizes: 1st a foil promo pack, 2nd to 4th a promo pack. Sign up in the Anubis MTG LINE group (opens Mon 4 Jan, 14:00).",
+      link: "https://line.me/ti/g/tN7vFE79g3" },
+    { date: "2027-01-06", game: "mtg", title: "Commander Party", time: "19:00", fee: "Open 1 pack", tag: "casual",
+      detail: "Commander, Bracket 3. Door gift: 1 booster pack, so everyone takes home a pack. Everyone gets one random promo card. Walk in." },
+    { date: "2027-01-06", game: "riftbound", title: "Nexus Night 1v1 (Bo1)", time: "20:00", fee: "300 THB", tag: "casual",
+      detail: "Standard Constructed, Best of 1. Door gift: 1 booster pack. Prizes: 2 boosters for 1st and 2nd, 1 booster for 3rd and 4th, based on 24 or more players. Radiance promo pack for everyone, plus more promo packs and prize spots up to 8th place as turnout grows. Sign up on Playriftbound with your Riot ID (opens Mon 4 Jan)." },
+    { date: "2027-01-07", game: "lorcana", title: "Casual Lorcana Night", time: "19:30", fee: "250 THB", tag: "casual",
+      detail: "Core Constructed (Set 9 to 14) or Coconut, or Pack Rush with packs from Set 3 to 8 for 450 THB. New players at 19:00 for Learn to Play. Walk in, no sign-up needed." },
+    { date: "2027-01-08", game: "mtg", title: "Casual Commander", time: "19:00", fee: "Open 1 pack", tag: "casual",
+      detail: "Commander, Bracket 3. Door gift: 1 booster pack, so everyone takes home a pack. Everyone gets one random promo card. Walk in." },
+    { date: "2027-01-08", game: "riftbound", title: "Nexus Night 1v1 (Bo1)", time: "20:00", fee: "300 THB", tag: "casual",
+      detail: "Standard Constructed, Best of 1. Door gift: 1 booster pack. Prizes: 2 boosters for 1st and 2nd, 1 booster for 3rd and 4th, based on 24 or more players. Radiance promo pack for everyone, plus more promo packs and prize spots up to 8th place as turnout grows. Sign up on Playriftbound with your Riot ID (opens Mon 4 Jan)." },
+    { date: "2027-01-09", game: "lorcana", title: "Core Constructed", time: "14:00", fee: "300 THB", tag: "competitive", major: true,
+      short: "See how your deck stacks up before the Set Championship.",
+      detail: "Core Constructed, Best of 1, 5 rounds, up to 32 players. Practice before the Set Championship. Door gift: 1 booster pack. Prizes: 1st 5 booster packs, 2nd 3, 3rd and 4th 2 each, 5th to 8th 1 each, based on 32 or more players. Sign up in the Lorcana OpenChat (opens Wed 6 Jan, 14:00).",
+      link: "https://line.me/ti/g2/0ZzAtnVpBzwzbNoA7lRW3YPKL8xV7fzdire42g" },
+    { date: "2027-01-10", game: "riftbound", title: "Nexus Night 1v1 (Bo3)", time: "14:00", fee: "300 THB", tag: "competitive",
+      detail: "Standard Constructed, Best of 3. Door gift: 1 booster pack. Prizes: 2 boosters for 1st and 2nd, 1 booster for 3rd and 4th, based on 24 or more players. Radiance promo pack for everyone, plus more promo packs and prize spots up to 8th place as turnout grows. Sign up on Playriftbound with your Riot ID (opens Mon 4 Jan)." },
+
+    // January highlights. Great Ball League: FB post 2026-12-27. Legacy Pre-Rift: FB post 2026-12-29. Cube League: Canva "WEEK JAN27".
+    { date: "2027-01-11", game: "pokemon", title: "Great Ball League Season 2", time: "19:00", fee: "200 THB", tag: "competitive", major: true,
+      short: "Win a full booster box, up to 20 League Points and Ultra Ball League priority.",
+      detail: "Standard, 60-card deck, Thai cards only. Swiss 5 rounds of 25 minutes, Best of 1, then a Top 4 cut. Up to 32 players. Door gift: 3 packs of พายุคู่คลื่นพลัง and a Jumbo Ice Cream promo (play at least 1 round to receive it). Prizes: 1st a box of พายุคู่คลื่นพลัง, 1 promo, 20 League Points and Ultra Ball League priority. 2nd 1 promo, 12 League Points and Ultra Ball League priority. 3rd and 4th 10 League Points, 5th to 8th 8 League Points. Bring your Thai trainer ID and a filled deck list. Sign up in the Anubis Pokémon LINE group (opens Tue 5 Jan, 14:00).",
+      link: "https://line.me/ti/g/gRN8d6R8q8" },
+    { date: "2027-01-13", game: "mtg", title: "Foundation Cube League #1", time: "18:30", fee: "150 THB", tag: "competitive", keepWeekly: true,
+      detail: "First night of the 8 week Foundation Cube League. Draft, then 3 Swiss rounds, Best of 3, up to 8 players. Scoring: 3 points for a win, 1 for a draw, plus 1 for taking part. Prizes: 1st a foil promo pack, 2nd to 4th a promo pack, and a lucky draw for a random rare or mythic card. Season prizes: 4 Hobbit box toppers and a lucky draw wheel. Sign up in the Anubis MTG LINE group.",
+      link: "https://line.me/ti/g/tN7vFE79g3" },
+    { date: "2027-01-22", game: "riftbound", title: "Legacy Pre-Rift POD 1", time: "19:00", fee: "1,200 THB", tag: "competitive", major: true,
+      short: "Be one of the first to play the Legacy set. Open your kit, build and play 3 rounds.",
+      detail: "Open your Legacy Pre-Rift Kit (one of 6 colors, given out at random), build on site and play 3 rounds. No deck needed. Prizes: 1 Legacy booster at 0 to 1 wins, 2 at 2 wins, 3 at 3 wins. 36 players per pod. Pods: Fri 22 and Sat 23 Jan at 19:00, Sun 24 Jan at 14:00 and 19:00, Wed 27 Jan at 19:00. Sign up on Playriftbound (opens Sat 2 Jan, 14:00)." },
+    { date: "2027-01-23", game: "riftbound", title: "Legacy Pre-Rift POD 2", time: "19:00", fee: "1,200 THB", tag: "competitive", major: true,
+      short: "Be one of the first to play the Legacy set. Open your kit, build and play 3 rounds.",
+      detail: "Open your Legacy Pre-Rift Kit (one of 6 colors, given out at random), build on site and play 3 rounds. No deck needed. Prizes: 1 Legacy booster at 0 to 1 wins, 2 at 2 wins, 3 at 3 wins. 36 players per pod. Pods: Fri 22 and Sat 23 Jan at 19:00, Sun 24 Jan at 14:00 and 19:00, Wed 27 Jan at 19:00. Sign up on Playriftbound (opens Sat 2 Jan, 14:00)." },
+    { date: "2027-01-24", game: "riftbound", title: "Legacy Pre-Rift POD 3", time: "14:00", fee: "1,200 THB", tag: "competitive", major: true,
+      short: "Be one of the first to play the Legacy set. Open your kit, build and play 3 rounds.",
+      detail: "Open your Legacy Pre-Rift Kit (one of 6 colors, given out at random), build on site and play 3 rounds. No deck needed. Prizes: 1 Legacy booster at 0 to 1 wins, 2 at 2 wins, 3 at 3 wins. 36 players per pod. Pods: Fri 22 and Sat 23 Jan at 19:00, Sun 24 Jan at 14:00 and 19:00, Wed 27 Jan at 19:00. Sign up on Playriftbound (opens Sat 2 Jan, 14:00)." },
+    { date: "2027-01-24", game: "riftbound", title: "Legacy Pre-Rift POD 4", time: "19:00", fee: "1,200 THB", tag: "competitive", major: true,
+      short: "Be one of the first to play the Legacy set. Open your kit, build and play 3 rounds.",
+      detail: "Open your Legacy Pre-Rift Kit (one of 6 colors, given out at random), build on site and play 3 rounds. No deck needed. Prizes: 1 Legacy booster at 0 to 1 wins, 2 at 2 wins, 3 at 3 wins. 36 players per pod. Pods: Fri 22 and Sat 23 Jan at 19:00, Sun 24 Jan at 14:00 and 19:00, Wed 27 Jan at 19:00. Sign up on Playriftbound (opens Sat 2 Jan, 14:00)." },
+    { date: "2027-01-27", game: "riftbound", title: "Legacy Pre-Rift POD 5", time: "19:00", fee: "1,200 THB", tag: "competitive", major: true,
+      short: "Be one of the first to play the Legacy set. Open your kit, build and play 3 rounds.",
+      detail: "Open your Legacy Pre-Rift Kit (one of 6 colors, given out at random), build on site and play 3 rounds. No deck needed. Prizes: 1 Legacy booster at 0 to 1 wins, 2 at 2 wins, 3 at 3 wins. 36 players per pod. Pods: Fri 22 and Sat 23 Jan at 19:00, Sun 24 Jan at 14:00 and 19:00, Wed 27 Jan at 19:00. Sign up on Playriftbound (opens Sat 2 Jan, 14:00)." }
   ]
 };
