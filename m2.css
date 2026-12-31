@@ -23,6 +23,7 @@ body { background: var(--black); }
 
 /* ---------- the band ---------- */
 .m2sec { display: grid; grid-template-columns: var(--bw) minmax(0, 1fr); padding-block: 0 !important; position: relative; }
+.m2sec[hidden] { display: none; }
 .m2sec > :not(.vband) { grid-column: 2; min-width: 0; }
 .m2sec > .wrap { padding-block: clamp(56px, 8vw, 120px); }
 .m2sec > .dust { grid-column: 1 / -1; }

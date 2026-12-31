@@ -1090,7 +1090,7 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
         <span class="sec-num">★ / <span class="l-en">Big events</span><span class="l-th" lang="th">อีเวนต์ใหญ่</span><span class="l-ja" lang="ja">ビッグイベント</span></span>
         <h2 id="big-h"><span class="l-en">Out of the shop, into the arena</span><span class="l-th" lang="th">ออกจากร้าน ไปลุยกันที่งานใหญ่</span><span class="l-ja" lang="ja">店を飛び出して、大舞台へ</span></h2>
       </div>
-      <p><span class="l-en">Three big days away from Sukhumvit 19. Tap Full details for times, prizes and how to join.</span><span class="l-th" lang="th">เดือนนี้มี 3 งานใหญ่นอกร้าน กด “ดูรายละเอียดทั้งหมด” เพื่อเช็กเวลา ของรางวัล และวิธีสมัครได้เลยครับ</span><span class="l-ja" lang="ja">今月はスクンビット19を飛び出す大型イベントが3つ。「詳細を見る」で時間、賞品、参加方法をチェック。</span></p>
+      <p><span class="l-en">Big days away from Sukhumvit 19. Tap Full details for times, prizes and how to join.</span><span class="l-th" lang="th">งานใหญ่นอกร้านของเรา กด “ดูรายละเอียดทั้งหมด” เพื่อเช็กเวลา ของรางวัล และวิธีสมัครได้เลยครับ</span><span class="l-ja" lang="ja">スクンビット19を飛び出す大型イベント。「詳細を見る」で時間、賞品、参加方法をチェック。</span></p>
     </div>
 
     <article class="bx hyp" id="hyperia" data-until="2026-10-25">
@@ -1789,8 +1789,8 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
       d = addDays(d, 1);
     }
     html += '</div>';
-    const sel = eventsOn(selDay);
-    html += `<div class="agenda"><h4>${fmt(selDay, { weekday: 'long', day: 'numeric', month: 'long' })}</h4>${sel.length ? sel.map(evBtn).join('') : `<div class="empty">${T('No scheduled events. Tables open for play.', 'ยังไม่มีอีเวนต์ แต่มีโต๊ะว่างให้เล่นครับ', 'イベントなし。テーブルは開放中です。')}</div>`}</div>`;
+    const sel = eventsOn(selDay), selShut = closedOn(selDay);
+    html += `<div class="agenda"><h4>${fmt(selDay, { weekday: 'long', day: 'numeric', month: 'long' })}</h4>${selShut ? `<div class="shut"><b>${T('Shop closed', 'ร้านปิด', '店舗休業')}</b>${esc(T(selShut.en, selShut.th, selShut.ja))}</div>` : ''}${sel.length ? sel.map(evBtn).join('') : selShut ? '' : `<div class="empty">${T('No scheduled events. Tables open for play.', 'ยังไม่มีอีเวนต์ แต่มีโต๊ะว่างให้เล่นครับ', 'イベントなし。テーブルは開放中です。')}</div>`}</div>`;
     $('#cal').innerHTML = html;
   };
 
