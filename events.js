@@ -45,6 +45,8 @@ window.ANUBIS = {
   // short: optional one-line summary for the Big nights cards (the full detail shows in the pop-up).
   // linkLabel: optional { en, th, ja } text for the link button (defaults to Sign up).
   // keepWeekly: optional true for one event added ahead of its week. The usual weekly slots stay visible around it.
+  // tba: optional true while time, venue and sign up are not announced. The pop-up then says Coming soon for each and shows no way to register.
+  // detail and short can be plain text, or { en, th, ja }.
   // link: optional sign-up URL (https only). LINE links get a "Sign up in the LINE group" button, others "Sign up".
   dated: [
     // Week of Oct 19 to 25 (FB weekly post "THIS WEEK'S LINEUP IS STACKED!", 2026-10-19; Oct 2026 calendar post for closures; Fri 23 changed per FB "LAST DAY OF PRE-RIFT!" and Philly via Anubis Studio, 2026-10-23)
@@ -323,6 +325,15 @@ window.ANUBIS = {
     { date: "2027-01-13", game: "mtg", title: "Foundation Cube League #1", time: "18:30", fee: "150 THB", tag: "competitive", keepWeekly: true,
       detail: "First night of the 8 week Foundation Cube League. Draft, then 3 Swiss rounds, Best of 3, up to 8 players. Scoring: 3 points for a win, 1 for a draw, plus 1 for taking part. Prizes: 1st a foil promo pack, 2nd to 4th a promo pack, and a lucky draw for a random rare or mythic card. Season prizes: 4 Hobbit box toppers and a lucky draw wheel. Sign up in the Anubis MTG LINE group.",
       link: "https://line.me/ti/g/tN7vFE79g3" },
+    // Set Championship: FB teaser post 2026-12-31. When time, venue and sign up are announced: add time and link, drop tba, and update the card in the Big events section of index.html.
+    { date: "2027-01-16", game: "lorcana", title: "Hyperia City Set Championship", tag: "competitive", major: true, tba: true,
+      short: { en: "Up to 80 players, about double our usual.", th: "รับถึง 80 คน จากปกติประมาณ 40 คน", ja: "定員80名、いつもの約2倍の規模です。" },
+      detail: {
+        en: "Up to 80 players, about double our usual 40. Prizes include 16 foil Honey Lemon promo cards and 2 playmats, and there are lucky draws too. More prizes to be announced.",
+        th: "รับถึง 80 คน จากปกติประมาณ 40 คนครับ มีการ์ดโปรโม Honey Lemon แบบฟอยล์ 16 ใบ เพลย์แมต 2 ผืน แล้วก็มี Lucky Draw ให้ลุ้นด้วย ของรางวัลอื่นๆ เดี๋ยวทยอยประกาศครับ",
+        ja: "定員80名、いつもの約2倍の規模です。賞品はハニー・レモンのフォイルプロモカード16枚とプレイマット2枚。抽選会もあります。ほかの賞品は後日発表します。" },
+      link: "https://www.facebook.com/photo.php?fbid=1850233133464412&set=a.549084853579253&type=3", linkLabel: { en: "See the Facebook post", th: "ดูโพสต์บน Facebook", ja: "Facebookの投稿を見る" },
+      img: "img/events/lorcana-set-championship-16-jan.jpg" },
     { date: "2027-01-22", game: "riftbound", title: "Legacy Pre-Rift POD 1", time: "19:00", fee: "1,200 THB", tag: "competitive", major: true,
       short: "Be one of the first to play the Legacy set. Open your kit, build and play 3 rounds.",
       detail: "Open your Legacy Pre-Rift Kit (one of 6 colors, given out at random), build on site and play 3 rounds. No deck needed. Prizes: 1 Legacy booster at 0 to 1 wins, 2 at 2 wins, 3 at 3 wins. 36 players per pod. Pods: Fri 22 and Sat 23 Jan at 19:00, Sun 24 Jan at 14:00 and 19:00, Wed 27 Jan at 19:00. Sign up on Playriftbound (opens Sat 2 Jan, 14:00)." },

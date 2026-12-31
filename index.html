@@ -815,6 +815,13 @@
 
   /* ================= critique pass ================= */
   .bx-meta span, .bx-meta { text-wrap: pretty; }
+  .setc { background: var(--charcoal); border: 2px solid #D946A4; color: var(--cream); }
+  .setc .bx-kick { color: var(--lorcana-l); opacity: 1; }
+  .setc .setc-img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .setc .bx-due { background: var(--cream); }
+  .setc .btn { white-space: nowrap; }
+  .setc .setc-prize { margin: 8px 0 4px; font-size: 15px; color: var(--n400); }
+  @media (max-width: 720px) { .setc .setc-img { max-width: 420px; } }
   .bx-due { margin: 6px 0 0; font: 700 13px/1.3 var(--mono); color: #141633; background: rgb(255 246 222 / .75); display: inline-block; padding: 4px 8px; border-radius: 6px; }
   .chat-btn { background: none; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
   .chat-btn:hover { background: var(--gold); color: var(--black); }
@@ -1088,10 +1095,26 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
     <div class="sec-head reveal">
       <div>
         <span class="sec-num">★ / <span class="l-en">Big events</span><span class="l-th" lang="th">อีเวนต์ใหญ่</span><span class="l-ja" lang="ja">ビッグイベント</span></span>
-        <h2 id="big-h"><span class="l-en">Out of the shop, into the arena</span><span class="l-th" lang="th">ออกจากร้าน ไปลุยกันที่งานใหญ่</span><span class="l-ja" lang="ja">店を飛び出して、大舞台へ</span></h2>
+        <h2 id="big-h"><span class="l-en">Save the date</span><span class="l-th" lang="th">จดวันไว้ก่อน</span><span class="l-ja" lang="ja">日程をチェック</span></h2>
       </div>
-      <p><span class="l-en">Big days away from Sukhumvit 19. Tap Full details for times, prizes and how to join.</span><span class="l-th" lang="th">งานใหญ่นอกร้านของเรา กด “ดูรายละเอียดทั้งหมด” เพื่อเช็กเวลา ของรางวัล และวิธีสมัครได้เลยครับ</span><span class="l-ja" lang="ja">スクンビット19を飛び出す大型イベント。「詳細を見る」で時間、賞品、参加方法をチェック。</span></p>
+      <p><span class="l-en">Big events worth planning for. Tap Full details to see what we have announced so far.</span><span class="l-th" lang="th">งานใหญ่ที่อยากให้เตรียมตัวกันล่วงหน้า กด “ดูรายละเอียดทั้งหมด” เพื่อเช็กข้อมูลที่ประกาศแล้วได้เลยครับ</span><span class="l-ja" lang="ja">早めに予定を空けておきたい大型イベント。「詳細を見る」で発表済みの内容をチェック。</span></p>
     </div>
+
+    <article class="bx setc" id="set-championship" data-until="2027-01-16">
+      <div class="bx-sum">
+        <img class="setc-img" src="img/events/lorcana-set-championship-16-jan.jpg" alt="Lorcana Hyperia City Set Championship poster" width="1092" height="1092" loading="lazy">
+        <div class="bx-main">
+          <p class="bx-kick">Disney Lorcana</p>
+          <h3>Hyperia City Set&nbsp;Championship</h3>
+          <p class="bx-meta"><span class="l-en">Sat 16 Jan ✦ Up to 80 players</span><span class="l-th" lang="th">ส. 16 ม.ค. ✦ รับถึง 80 คน</span><span class="l-ja" lang="ja">1月16日(土) ✦ 定員80名</span> <span class="bx-when" data-at="2027-01-16"></span></p>
+          <p class="setc-prize"><span class="l-en">16 foil Honey Lemon promos, 2 playmats and lucky draws. More prizes to be announced.</span><span class="l-th" lang="th">การ์ดโปรโม Honey Lemon แบบฟอยล์ 16 ใบ เพลย์แมต 2 ผืน และ Lucky Draw ของรางวัลอื่นๆ เดี๋ยวทยอยประกาศครับ</span><span class="l-ja" lang="ja">ハニー・レモンのフォイルプロモ16枚、プレイマット2枚、抽選会。ほかの賞品は後日発表。</span></p>
+          <p class="bx-due"><span class="l-en">Time, venue and sign up: coming soon</span><span class="l-th" lang="th">เวลา สถานที่ และวิธีลงทะเบียน ประกาศเร็วๆ นี้</span><span class="l-ja" lang="ja">時間、会場、参加登録は近日発表</span></p>
+        </div>
+        <div class="bx-act">
+          <button class="btn btn-gold" type="button" data-ev-open="2027-01-16"><svg><use href="#i-arrow"/></svg><span class="l-en">Full details</span><span class="l-th" lang="th">ดูรายละเอียดทั้งหมด</span><span class="l-ja" lang="ja">詳細を見る</span></button>
+        </div>
+      </div>
+    </article>
 
     <article class="bx hyp" id="hyperia" data-until="2026-10-25">
       <div class="bx-sum">
@@ -1735,6 +1758,7 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
 
   const t12 = (t) => { if (!t || !/^\d\d:\d\d$/.test(t)) return t || ''; let h = +t.slice(0, 2); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${t.slice(3)} ${ap}`; };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const L = (v) => v && typeof v === 'object' ? T(v.en, v.th, v.ja) : v;
   const evBtn = (e) => {
     const g = games[e.game];
     const fee = e.fee ? (/^[\d,]+ THB$/.test(e.fee) ? `${esc(e.fee.replace(' THB', ''))}<small>THB</small>` : esc(e.fee)) : '';
@@ -1809,7 +1833,7 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
       <div class="m-body">
         <div class="m-top"><span class="tag" style="--c:${gf.color}">${esc(gf.label)}</span><span class="m-date">${fmt(f.date, { weekday: 'short', day: 'numeric', month: 'short' })}${f.time ? ' ✦ ' + esc(f.time) : ''}${f.fee ? ' ✦ ' + esc(f.fee) : ''}</span></div>
         <h3>${esc(f.title)}</h3>
-        <p>${esc(f.short || f.detail || '')}</p>
+        <p>${esc(L(f.short || f.detail) || '')}</p>
         <span class="m-more">${T('Full details', 'ดูรายละเอียด', '詳細を見る')} →</span>
         <div class="countdown" id="countdown" data-at="${f.date}T${f.time || '10:00'}:00+07:00"></div>
       </div></button>`;
@@ -1819,7 +1843,7 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
         <div class="m-img" style="background-image:url('${esc(e.img || '')}')"></div>
         <div class="m-body"><div class="m-top"><span class="tag" style="--c:${g.color}">${esc(g.label)}</span></div>
         <span class="m-date">${fmt(e.date, { weekday: 'short', day: 'numeric', month: 'short' })}</span>
-        <h3 style="font-size:24px">${esc(e.title)}</h3><p>${esc(e.short || e.detail || '')}</p><span class="m-more">${T('Full details', 'ดูรายละเอียด', '詳細を見る')} →</span></div></button>`;
+        <h3 style="font-size:24px">${esc(e.title)}</h3><p>${esc(L(e.short || e.detail) || '')}</p><span class="m-more">${T('Full details', 'ดูรายละเอียด', '詳細を見る')} →</span></div></button>`;
     });
     $('#majors').innerHTML = html;
     tick();
@@ -1873,7 +1897,7 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
       w.textContent = n < 0 ? '' : n === 0 ? T('Today', 'วันนี้', '本日') : n === 1 ? T('Tomorrow', 'พรุ่งนี้', '明日') : T(`In ${n} days`, `อีก ${n} วัน`, `あと${n}日`);
     });
     setTimeout(when, 0); $$('[data-set-lang]').forEach(x => x.addEventListener('click', when));
-    const go = () => { const id = location.hash.slice(1); const bx = id && document.getElementById(id); if (bx && bx.classList.contains('bx') && !bx.classList.contains('open')) $('.bx-tog', bx).click(); };
+    const go = () => { const id = location.hash.slice(1); const bx = id && document.getElementById(id); if (bx && bx.classList.contains('bx') && !bx.classList.contains('open')) $('.bx-tog', bx)?.click(); };
     go(); addEventListener('hashchange', go);
     if (!$('#rrr-cd')) return;
     const el = $('#rrr-cd');
@@ -1914,22 +1938,24 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
   }
 
   const openEv = (e) => {
-    const g = games[e.game];
+    const g = games[e.game], soon = T('Coming soon', 'ประกาศเร็วๆ นี้', '近日発表');
     $('#dlg-img').innerHTML = e.img ? `<img src="${esc(e.img)}" alt="${esc(e.title)} event graphic">` : '';
     $('#dlg-body').style.setProperty('--c', g.color);
     $('#dlg-body').innerHTML = `<div class="m-top"><span class="tag" style="--c:${g.color}">${esc(g.label)}</span>${e.major ? '<span class="tag">★ Major</span>' : ''}${e.weekly ? `<span class="tag" style="--c:#787878">${T('Usual weekly slot', 'รอบประจำสัปดาห์', '毎週の定例枠')}</span>` : ''}</div>
       <h3 id="dlg-title">${esc(e.title)}</h3>
       <dl>
         <dt>${T('Date', 'วันที่', '日付')}</dt><dd class="mono">${fmt(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</dd>
-        <dt>${T('Time', 'เวลา', '時間')}</dt><dd class="mono">${e.time ? esc(t12(e.time)) : T('To be announced', 'รอประกาศ', '未定')}</dd>
+        <dt>${T('Time', 'เวลา', '時間')}</dt><dd class="mono">${e.time ? esc(t12(e.time)) : e.tba ? soon : T('To be announced', 'รอประกาศ', '未定')}</dd>
+        ${e.tba ? `<dt>${T('Venue', 'สถานที่', '会場')}</dt><dd class="mono">${soon}</dd>
+        <dt>${T('Sign up', 'ลงทะเบียน', '参加登録')}</dt><dd class="mono">${soon}</dd>` : ''}
         ${e.fee ? `<dt>${T('Entry', 'ค่าสมัคร', '参加費')}</dt><dd class="mono">${esc(e.fee)}</dd>` : ''}
-        ${e.detail ? `<dt>${T('Details', 'รายละเอียด', '詳細')}</dt><dd>${esc(e.detail)}</dd>` : ''}
+        ${e.detail ? `<dt>${T('Details', 'รายละเอียด', '詳細')}</dt><dd>${esc(L(e.detail))}</dd>` : ''}
         ${e.note ? `<dt>${T('Note', 'หมายเหตุ', 'メモ')}</dt><dd>${esc(e.note)}</dd>` : ''}
       </dl>
-      <p style="margin:0;color:var(--n400);font-size:14px">${e.weekly ? T('This is our usual weekly slot. Fee and format are confirmed in the weekly Facebook post.', 'นี่คือรอบประจำสัปดาห์ ค่าสมัครและรูปแบบการเล่นจะยืนยันอีกทีในโพสต์ประจำสัปดาห์บน Facebook ครับ', '毎週の定例枠です。参加費とフォーマットはFacebookの週間投稿で確定します。') : T('Registration and questions go through our Facebook page chat, unless the details above say otherwise.', 'ลงทะเบียนหรือสอบถาม ทักแชทเพจ Facebook ได้เลยครับ ยกเว้นอีเวนต์ที่ระบุช่องทางอื่นไว้ด้านบน', '参加登録・ご質問はFacebookページのチャットへ。上記に別の方法が書かれている場合はそちらに従ってください。')}</p>
+      <p style="margin:0;color:var(--n400);font-size:14px">${e.weekly ? T('This is our usual weekly slot. Fee and format are confirmed in the weekly Facebook post.', 'นี่คือรอบประจำสัปดาห์ ค่าสมัครและรูปแบบการเล่นจะยืนยันอีกทีในโพสต์ประจำสัปดาห์บน Facebook ครับ', '毎週の定例枠です。参加費とフォーマットはFacebookの週間投稿で確定します。') : e.tba ? T('Time, venue and sign up will be posted on our Facebook page.', 'เวลา สถานที่ และวิธีลงทะเบียน จะประกาศที่เพจ Facebook เร็วๆ นี้ครับ', '時間、会場、参加登録の方法はFacebookページでお知らせします。') : T('Registration and questions go through our Facebook page chat, unless the details above say otherwise.', 'ลงทะเบียนหรือสอบถาม ทักแชทเพจ Facebook ได้เลยครับ ยกเว้นอีเวนต์ที่ระบุช่องทางอื่นไว้ด้านบน', '参加登録・ご質問はFacebookページのチャットへ。上記に別の方法が書かれている場合はそちらに従ってください。')}</p>
       <div class="cta">${e.link && /^https:\/\//.test(e.link)
         ? `<a class="btn btn-gold" href="${esc(e.link)}" target="_blank" rel="noopener"><svg><use href="#i-arrow"/></svg>${e.linkLabel ? T(e.linkLabel.en, e.linkLabel.th, e.linkLabel.ja) : /line\.me\//.test(e.link) ? T('Sign up in the LINE group', 'ลงทะเบียนในกลุ่มไลน์', 'LINEグループで登録') : T('Sign up', 'ลงทะเบียน', '参加登録')}</a>`
-        : `<a class="btn btn-gold" href="https://m.me/AnubisCardsandCraft" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>${T('Chat to register', 'ทักแชทลงทะเบียน', 'チャットで登録')}</a>`}<a class="btn btn-ghost" href="https://www.facebook.com/AnubisCardsandCraft" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>${T('See on Facebook', 'ดูบน Facebook', 'Facebookで見る')}</a></div>`;
+        : `<a class="btn btn-gold" href="https://m.me/AnubisCardsandCraft" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>${T('Chat to register', 'ทักแชทลงทะเบียน', 'チャットで登録')}</a>`}${e.tba ? '' : `<a class="btn btn-ghost" href="https://www.facebook.com/AnubisCardsandCraft" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg>${T('See on Facebook', 'ดูบน Facebook', 'Facebookで見る')}</a>`}</div>`;
     $('#dlg').showModal();
   };
 
@@ -1972,6 +1998,7 @@ c-21 -9 -479 -194 -1017 -413 l-979 -397 -337 -1570 c-185 -863 -335 -1574
 
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-ev]'); if (b) { openEv(JSON.parse(b.dataset.ev)); return; }
+    const o = ev.target.closest('[data-ev-open]'); if (o) { const e = D.dated.find(x => x.major && x.date === o.dataset.evOpen); if (e) openEv(e); return; }
     const c = ev.target.closest('.chip'); if (c) {
       const k = c.dataset.game;
       if (active.size === Object.keys(games).length) { active.clear(); active.add(k); }
